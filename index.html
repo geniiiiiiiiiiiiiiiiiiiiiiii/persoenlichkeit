@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persönlichkeitspsychologie · LernApp</title>
+<script>(function(){try{var t=localStorage.getItem('pp_theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===== */
+:root{
+  --bg:#fafafa;--surface:#ffffff;--surface-2:#f5f5f5;--surface-3:#ebebeb;
+  --border:#e5e5e5;--border-strong:#d4d4d4;
+  --text:#0a0a0a;--text-2:#3f3f46;--text-3:#6b6b74;
+  --primary:#0a0a0a;--primary-hover:#2a2a2e;--on-primary:#ffffff;
+  --grid:rgba(0,0,0,.055);--hover:rgba(0,0,0,.045);
+  --green:#15803d;--green-bg:#f0fdf4;--green-bd:#bbf7d0;--green-solid:#22c55e;
+  --red:#b91c1c;--red-bg:#fef2f2;--red-bd:#fecaca;
+  --blue:#1d4ed8;--blue-bg:#eff6ff;--blue-bd:#bfdbfe;--blue-solid:#3b82f6;
+  --amber:#a16207;--amber-bg:#fefce8;--amber-bd:#fde68a;
+  --purple:#6d28d9;--purple-bg:#f5f3ff;--purple-bd:#ddd6fe;--purple-solid:#8b5cf6;
+  --r-sm:8px;--r:12px;--r-lg:16px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.05);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px -8px rgba(0,0,0,.10);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.04),0 24px 48px -16px rgba(0,0,0,.18);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0a0a0b;--surface:#141416;--surface-2:#1b1b1e;--surface-3:#26262a;
+  --border:#27272a;--border-strong:#3f3f46;
+  --text:#fafafa;--text-2:#d4d4d8;--text-3:#a1a1aa;
+  --primary:#fafafa;--primary-hover:#e4e4e7;--on-primary:#0a0a0a;
+  --grid:rgba(255,255,255,.06);--hover:rgba(255,255,255,.06);
+  --green:#4ade80;--green-bg:rgba(34,197,94,.12);--green-bd:rgba(34,197,94,.35);
+  --red:#f87171;--red-bg:rgba(239,68,68,.12);--red-bd:rgba(239,68,68,.35);
+  --blue:#60a5fa;--blue-bg:rgba(59,130,246,.12);--blue-bd:rgba(59,130,246,.35);
+  --amber:#fbbf24;--amber-bg:rgba(234,179,8,.12);--amber-bd:rgba(234,179,8,.35);
+  --purple:#a78bfa;--purple-bg:rgba(139,92,246,.12);--purple-bd:rgba(139,92,246,.35);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px -8px rgba(0,0,0,.5);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 24px 48px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0a0b;--surface:#141416;--surface-2:#1b1b1e;--surface-3:#26262a;
+    --border:#27272a;--border-strong:#3f3f46;
+    --text:#fafafa;--text-2:#d4d4d8;--text-3:#a1a1aa;
+    --primary:#fafafa;--primary-hover:#e4e4e7;--on-primary:#0a0a0a;
+    --grid:rgba(255,255,255,.06);--hover:rgba(255,255,255,.06);
+    --green:#4ade80;--green-bg:rgba(34,197,94,.12);--green-bd:rgba(34,197,94,.35);
+    --red:#f87171;--red-bg:rgba(239,68,68,.12);--red-bd:rgba(239,68,68,.35);
+    --blue:#60a5fa;--blue-bg:rgba(59,130,246,.12);--blue-bd:rgba(59,130,246,.35);
+    --amber:#fbbf24;--amber-bg:rgba(234,179,8,.12);--amber-bd:rgba(234,179,8,.35);
+    --purple:#a78bfa;--purple-bg:rgba(139,92,246,.12);--purple-bd:rgba(139,92,246,.35);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px -8px rgba(0,0,0,.5);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 24px 48px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+
+/* ===== Base ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:17px;scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.02em;text-wrap:balance;line-height:1.2}
+.ic{width:20px;height:20px;flex:none;display:block}
+.muted{color:var(--text-3)}
+.small{font-size:14px}
+
+/* ===== App shell ===== */
+.app{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh;transition:grid-template-columns .25s ease}
+.app.collapsed{grid-template-columns:76px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;background:var(--surface-2);border-right:1px solid var(--border);display:grid;grid-template-rows:64px minmax(0,1fr);z-index:40}
+.brand{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;padding:0 18px;border-bottom:1px solid var(--border)}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center}
+.logo .ic{width:20px;height:20px}
+.brand-text{display:grid;line-height:1.25;min-width:0}
+.brand-text b{font-size:15.5px;letter-spacing:-.01em}
+.brand-text small{font-size:12.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-scroll{overflow-y:auto;padding:8px 12px 24px}
+.nav-group-title{font-size:12.5px;font-weight:600;color:var(--text-3);padding:16px 12px 6px}
+.nav-item{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:center;padding:8px 12px;border-radius:var(--r-sm);color:var(--text-2);font-size:15px;font-weight:500;border:1px solid transparent;margin-bottom:2px;transition:background .15s}
+.nav-item:hover{background:var(--hover)}
+.nav-item.active{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm);color:var(--text)}
+.sb-toggle{position:absolute;right:-16px;top:84px;width:32px;height:52px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer;color:var(--text-2);transition:background .15s,color .15s}
+.sb-toggle:hover{background:var(--surface-3);color:var(--text)}
+.app.collapsed .brand{grid-template-columns:36px;justify-content:center;padding:0}
+.app.collapsed .brand-text,.app.collapsed .nav-label,.app.collapsed .nav-group-title{display:none}
+.app.collapsed .nav-item{grid-template-columns:20px;justify-content:center;padding:10px 0}
+.app.collapsed .nav-group{border-top:1px solid var(--border);padding-top:8px;margin-top:8px}
+.app.collapsed .nav-group:first-child{border-top:0;margin-top:0}
+.backdrop{display:none}
+
+.main{min-width:0}
+.topbar{position:sticky;top:0;z-index:30;height:64px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:0 24px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.menu-btn{display:none!important}
+.crumb{font-size:15px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a:hover{color:var(--text)}
+.crumb .sep{margin:0 8px;color:var(--border-strong)}
+.crumb b{color:var(--text);font-weight:600}
+.top-actions{display:grid;grid-auto-flow:column;gap:8px;align-items:center}
+
+/* ===== Buttons ===== */
+.btn{height:46px;padding:0 18px;border-radius:var(--r-sm);font-weight:500;font-size:15.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+.btn .ic{width:18px;height:18px}
+.btn.primary{background:var(--primary);color:var(--on-primary)}
+.btn.primary:hover{background:var(--primary-hover)}
+.btn.secondary{background:var(--surface);color:var(--text);border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
+.btn.secondary:hover{background:var(--surface-2)}
+.btn.sm{height:38px;padding:0 14px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.iconbtn{width:46px;height:46px;border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-sm);transition:background .15s}
+.iconbtn:hover{background:var(--surface-2)}
+.iconbtn:disabled{opacity:.4;cursor:not-allowed}
+.iconbtn.sm{width:38px;height:38px}
+.chip{height:40px;padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);font-weight:500;font-size:15px;cursor:pointer;transition:background .15s}
+.chip:hover{background:var(--surface-2)}
+.chip.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.row-btns.tight{margin:0 0 18px}
+.row-btns.center{justify-content:center}
+.row-btns.end{justify-content:flex-end}
+.row-btns.between{justify-content:space-between}
+
+/* ===== Page ===== */
+.page{max-width:860px;margin:0 auto;padding:40px 40px 100px;animation:pageIn .3s ease both}
+.page.wide{max-width:1040px;padding-top:0}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.title{font-size:34px;letter-spacing:-.03em;margin-bottom:8px}
+.lead{font-size:18px;color:var(--text-2);margin-bottom:24px}
+.sec-title{font-size:24px;letter-spacing:-.02em;margin:44px 0 16px}
+.cat-title{font-size:20px;letter-spacing:-.02em;margin:30px 0 12px;color:var(--text-2)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:24px}
+
+/* ===== Hero / Home ===== */
+.hero{position:relative;text-align:center;padding:88px 0 56px;display:grid;justify-items:center;gap:18px}
+.hero-bg{position:absolute;inset:0 -40px;z-index:-1;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 50% 45%,#000 20%,transparent 75%)}
+.hero-bg::after{content:"";position:absolute;left:50%;top:45%;width:520px;height:260px;transform:translate(-50%,-50%);background:var(--bg);filter:blur(50px);opacity:.85;border-radius:50%}
+.wordmark{font-size:clamp(46px,8.5vw,104px);font-weight:800;letter-spacing:-.06em;line-height:.95;hyphens:manual;position:relative}
+.hero-sub{font-size:19px;color:var(--text-2);max-width:560px;position:relative}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px;position:relative}
+.float{position:absolute;width:34px;height:34px;border-radius:9px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);display:grid;place-items:center;color:var(--text-2);animation:bob 6s ease-in-out infinite}
+.float .ic{width:17px;height:17px}
+.float.f0{left:6%;top:30%}.float.f1{left:14%;top:68%;animation-delay:-2s}.float.f2{left:24%;top:14%;animation-delay:-4s}
+.float.f3{right:7%;top:26%;animation-delay:-1s}.float.f4{right:15%;top:70%;animation-delay:-3s}.float.f5{right:24%;top:12%;animation-delay:-5s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media (max-width:1100px){.float{display:none}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+.stat{padding:20px 22px;border-left:1px solid var(--border)}
+.stat:first-child{border-left:0}
+.stat .num{font-size:30px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .lbl{font-size:14px;color:var(--text-3)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.mode-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;display:grid;grid-template-rows:120px auto}
+.mode-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--border-strong)}
+.mc-top{background-color:var(--surface-2);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-bottom:1px solid var(--border);display:grid;place-items:center}
+.badge{width:52px;height:52px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;box-shadow:var(--shadow)}
+.badge.big{width:64px;height:64px;margin:0 auto 14px}
+.badge .ic{width:22px;height:22px}
+.mc-body{padding:18px 20px 20px}
+.mc-body h3{font-size:19px;font-weight:650;letter-spacing:-.02em;margin-bottom:4px}
+.mc-body p{font-size:15px;color:var(--text-3);line-height:1.5}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.qrow{display:grid;grid-template-columns:38px 1fr 20px;align-items:center;gap:14px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);font-weight:500;transition:border-color .15s,background .15s}
+.qrow:hover{border-color:var(--border-strong);background:var(--surface-2)}
+.qrow>.ic{color:var(--text-3)}
+.tile{width:38px;height:38px;border:1px solid var(--border);border-radius:10px;background:var(--surface);display:grid;place-items:center;color:var(--text);flex:none}
+.tile .ic{width:19px;height:19px}
+.tile.lg{width:48px;height:48px;border-radius:12px}
+.tile.lg .ic{width:22px;height:22px}
+
+/* ===== Content components ===== */
+.box{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:14px 16px;border-radius:10px;border:1px solid;margin:14px 0;font-size:15.5px;line-height:1.55}
+.box>.ic{margin-top:2px}
+.box strong{display:block;margin-bottom:2px}
+.box p+p{margin-top:6px}
+.box.green{background:var(--green-bg);border-color:var(--green-bd)}.box.green>.ic{color:var(--green)}
+.box.red{background:var(--red-bg);border-color:var(--red-bd)}.box.red>.ic{color:var(--red)}
+.box.blue{background:var(--blue-bg);border-color:var(--blue-bd)}.box.blue>.ic{color:var(--blue)}
+.box.amber{background:var(--amber-bg);border-color:var(--amber-bd)}.box.amber>.ic{color:var(--amber)}
+.box.purple{background:var(--purple-bg);border-color:var(--purple-bd)}.box.purple>.ic{color:var(--purple)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.two .box{margin:0}
+.tbl{border:1px solid var(--border);border-radius:var(--r);overflow-x:auto;margin:14px 0;background:var(--surface)}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.tbl th{background:var(--surface-2);font-size:14px;font-weight:600;text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{padding:10px 14px;border-top:1px solid var(--border);vertical-align:top}
+.tbl tr:first-child td{border-top:0}
+.tbl td:first-child{font-weight:600}
+.def{border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:10px 0;background:var(--surface)}
+.def b{display:block;font-weight:650;margin-bottom:2px}
+.def p{font-size:15.5px;color:var(--text-2)}
+.def .ex{font-size:14px;color:var(--text-3);margin-top:4px}
+.ul{padding-left:22px;margin:8px 0;display:grid;gap:5px}
+.ul li::marker{color:var(--text-3)}
+details.ueben{border:1.5px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:16px 0}
+details.ueben summary{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;cursor:pointer;list-style:none;font-weight:500;font-size:15.5px}
+details.ueben summary::-webkit-details-marker{display:none}
+.ueben .q-pre{font-size:12.5px;font-weight:600;color:var(--text-3);display:block}
+.ans-label{font-size:13px;border:1px solid var(--border-strong);border-radius:6px;padding:3px 9px;color:var(--text-2);white-space:nowrap;background:var(--surface)}
+details[open] .ans-label{background:var(--surface-3)}
+.answer{color:var(--green);margin-top:10px;font-size:15.5px;padding-top:10px;border-top:1px solid var(--border)}
+.steps{border:1px solid var(--border);border-radius:var(--r);background:var(--surface);margin:14px 0}
+.step{display:grid;grid-template-columns:10px 1fr;gap:14px;align-items:baseline;padding:11px 16px;border-top:1px solid var(--border);font-size:15.5px}
+.step:first-child{border-top:0}
+.step .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--text-3);transform:translateY(-1px)}
+.step.key{font-weight:600}
+.step.key .dot{background:var(--text);border-color:var(--text)}
+h4{font-size:16.5px;font-weight:650;margin:22px 0 6px}
+
+/* ===== Topic cards ===== */
+.prog-row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-bottom:18px;font-size:14px;color:var(--text-3)}
+.prog{height:6px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--primary);border-radius:99px;transition:width .3s}
+.prog.full>i{background:var(--green-solid)}
+.topic{border:1px solid var(--border);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow-sm);margin-bottom:12px;transition:border-color .15s}
+.topic.open{border-color:var(--border-strong);box-shadow:var(--shadow)}
+.topic-head{display:grid;grid-template-columns:38px minmax(0,1fr) auto 20px;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;border-radius:var(--r)}
+.topic-head:hover{background:var(--hover)}
+.topic-head h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.topic-head small{color:var(--text-3);font-size:13.5px;display:block}
+.topic-head .chev{color:var(--text-3);transition:transform .2s}
+.topic.open .chev{transform:rotate(180deg)}
+.chk{width:32px;height:32px;border-radius:8px;border:1px solid var(--border-strong);display:grid;place-items:center;background:var(--surface);color:transparent;cursor:pointer;transition:background .15s}
+.chk:hover{background:var(--surface-2);color:var(--text-3)}
+.chk.on,.chk.on:hover{background:var(--green-solid);border-color:var(--green-solid);color:#fff}
+.chk .ic{width:17px;height:17px}
+.topic.done h3{color:var(--text-3)}
+.topic-body{display:none;padding:4px 22px 22px 68px;font-size:16px}
+.topic-body>p{margin:8px 0}
+.topic.open .topic-body{display:block;animation:pageIn .25s ease both}
+
+/* ===== Crash Course ===== */
+.crash-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:32px;min-height:380px}
+.cc-head{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;margin-bottom:22px}
+.cc-label{font-size:14px;color:var(--text-3);font-weight:500}
+.cc-head h2{font-size:26px;letter-spacing:-.03em}
+.cc-list{list-style:none;display:grid;gap:12px}
+.cc-list li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;font-size:16.5px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.cc-list li:last-child{border-bottom:0;padding-bottom:0}
+.cc-list li .ic{color:var(--green);margin-top:3px;width:18px;height:18px}
+.crash-nav{display:grid;grid-template-columns:46px 1fr 46px;gap:16px;align-items:center;margin-top:20px}
+.dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dots span{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--border-strong);transition:background .2s}
+.dots .cur{background:var(--text);border-color:var(--text)}
+.dots .past{background:var(--green-solid);border-color:var(--green-solid)}
+.done-card{text-align:center;padding:48px 28px}
+.done-card h2{font-size:28px;letter-spacing:-.03em;margin-bottom:6px}
+.done-card .row-btns{justify-content:center}
+
+/* ===== Flashcards ===== */
+.fc-wrap{perspective:1400px;margin:8px 0 18px}
+.fc{display:grid;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;cursor:pointer;min-height:320px;border-radius:var(--r-lg)}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:32px;display:grid;align-content:center;gap:14px}
+.fc-back{transform:rotateY(180deg)}
+.fc-label{font-size:13.5px;color:var(--text-3);font-weight:500}
+.fc-q{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.3;text-wrap:balance}
+.fc-q.sm{font-size:16px;color:var(--text-3);font-weight:600}
+.fc-a{border-top:1.5px dashed var(--border-strong);padding-top:16px;font-size:17.5px;color:var(--text)}
+.fc-hint{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;color:var(--text-3)}
+.fc-hint .ic{width:15px;height:15px}
+.fc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ===== Matching ===== */
+.match-pool{display:flex;flex-wrap:wrap;gap:8px;padding:14px;border:1.5px dashed var(--border-strong);border-radius:var(--r);min-height:64px;margin-bottom:16px;background:var(--surface-2);align-items:center}
+.mchip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);cursor:grab;font-weight:500;font-size:15px;box-shadow:var(--shadow-sm);user-select:none}
+.mchip.sel{outline:2px solid var(--text);outline-offset:1px}
+.mchip.drag{opacity:.4}
+.mrows{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,230px);gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:15.5px}
+.zone{min-height:44px;border:1.5px dashed var(--border-strong);border-radius:8px;display:flex;align-items:center;padding:4px;cursor:pointer;transition:background .15s}
+.zone.over{background:var(--hover);border-color:var(--text)}
+.zone .ph{font-size:13.5px;color:var(--text-3);padding-left:8px}
+.rm{border:0;background:none;cursor:pointer;color:var(--text-3);display:grid;place-items:center;padding:2px;border-radius:4px}
+.rm:hover{color:var(--red);background:var(--red-bg)}
+.rm .ic{width:15px;height:15px}
+.mrow.ok{border-color:var(--green-bd);background:var(--green-bg)}
+.mrow.ok .zone{border-style:solid;border-color:var(--green)}
+.mrow.bad{border-color:var(--red-bd);background:var(--red-bg)}
+.mrow.bad .zone{border-style:solid;border-color:var(--red)}
+
+/* ===== Fill in the blank ===== */
+.fitb-s{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:14px 0;border-top:1px solid var(--border);font-size:16.5px;line-height:2}
+.fitb-s:first-child{border-top:0;padding-top:0}
+.fitb-s .n{font-size:13.5px;color:var(--text-3);font-weight:600;line-height:2.4}
+input.gap{font:inherit;border:0;border-bottom:1.5px solid var(--border-strong);background:var(--surface-2);color:var(--text);width:170px;max-width:100%;padding:0 8px;border-radius:6px 6px 0 0;text-align:center;margin:0 4px}
+input.gap:focus{outline:none;border-bottom-color:var(--text);background:var(--surface-3)}
+input.gap.ok{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+input.gap.bad{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+.sol{font-size:13.5px;color:var(--green);font-weight:600;margin-left:6px;white-space:nowrap}
+
+/* ===== Quiz ===== */
+.q-card{padding:28px}
+.q-meta,.q-type{font-size:13.5px;color:var(--text-3);font-weight:500;margin-bottom:6px}
+.q{font-size:21px;letter-spacing:-.02em;line-height:1.35;margin-bottom:18px;font-weight:650}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);text-align:left;width:100%;cursor:pointer;font-size:16px;line-height:1.45;transition:background .15s,border-color .15s}
+.opt:hover:not(:disabled){background:var(--surface-2);border-color:var(--border-strong)}
+.opt:disabled{cursor:default}
+.opt .let{width:28px;height:28px;border-radius:7px;border:1px solid var(--border-strong);display:grid;place-items:center;font-size:13.5px;font-weight:600;color:var(--text-2);background:var(--surface)}
+.opt.right{background:var(--green-bg);border-color:var(--green-bd)}
+.opt.right .let{background:var(--green-solid);border-color:var(--green-solid);color:#fff}
+.opt.wrong{background:var(--red-bg);border-color:var(--red-bd)}
+.opt.wrong .let{background:var(--red);border-color:var(--red);color:#fff}
+.opt.sel{border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
+.opt.sel .let{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.result{text-align:center;padding:40px 28px}
+.big-grade{font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.result .sub{color:var(--text-3);margin-top:6px}
+.result h2{font-size:24px;margin-top:16px}
+.hist{border:1px solid var(--border);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.hist-row{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px;padding:11px 16px;border-top:1px solid var(--border);font-size:15px;align-items:center}
+.hist-row:first-child{border-top:0}
+.hist-row .g{font-weight:700;font-variant-numeric:tabular-nums}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.lvl{border:1px solid var(--border-strong);border-radius:10px;padding:14px;background:var(--surface);cursor:pointer;text-align:left;display:grid;gap:2px;transition:background .15s}
+.lvl:hover{background:var(--surface-2)}
+.lvl b{font-size:16px}
+.lvl small{font-size:13px;color:var(--text-3)}
+.lvl.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.lvl.on small{color:var(--on-primary);opacity:.75}
+
+/* ===== Exam ===== */
+.exam-bar{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-bottom:14px}
+.timer{font-family:'DM Mono',ui-monospace,monospace;font-size:22px;font-weight:500;padding:6px 14px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--red);border-color:var(--red-bd);background:var(--red-bg)}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.qnav button{width:36px;height:36px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);font-size:14px;font-weight:500;cursor:pointer}
+.qnav button.ans{background:var(--surface-3)}
+.qnav button.cur{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.em-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border)}
+.em-row:first-child{border-top:0}
+.em-row span{font-weight:600}
+select{font:inherit;font-size:15px;height:42px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);padding:0 10px;width:100%}
+.review{border:1px solid var(--border);border-left-width:4px;border-radius:var(--r);background:var(--surface);padding:18px 20px;margin-bottom:12px}
+.review.ok{border-left-color:var(--green-solid)}
+.review.part{border-left-color:#eab308}
+.review.bad{border-left-color:var(--red)}
+.review .q{font-size:17px;margin-bottom:10px}
+.review .opt{padding:9px 12px;font-size:15px}
+.rv-line{font-size:15px;margin:4px 0}
+.c-ok{color:var(--green);font-weight:600}
+.c-bad{color:var(--red);font-weight:600;text-decoration:line-through}
+
+/* ===== Glossar ===== */
+.search-wrap{position:relative}
+.search-wrap>.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3)}
+.search{height:46px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 14px 0 44px;width:100%;font:inherit;background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.search:focus{outline:2px solid var(--text);outline-offset:1px}
+.gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gl{border:1px solid var(--border);border-radius:var(--r);background:var(--surface);padding:16px 18px;display:grid;gap:6px;align-content:start;box-shadow:var(--shadow-sm)}
+.gl h4{font-size:16.5px;margin:0}
+.gl p{font-size:15px;color:var(--text-2);line-height:1.5}
+.tag{justify-self:start;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:6px;border:1px solid}
+.tag.green{color:var(--green);background:var(--green-bg);border-color:var(--green-bd)}
+.tag.red{color:var(--red);background:var(--red-bg);border-color:var(--red-bd)}
+.tag.blue{color:var(--blue);background:var(--blue-bg);border-color:var(--blue-bd)}
+.tag.amber{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-bd)}
+.tag.purple{color:var(--purple);background:var(--purple-bg);border-color:var(--purple-bd)}
+
+/* ===== Misc ===== */
+.totop{position:fixed;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:20}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.confetti{position:fixed;top:-14px;width:8px;height:13px;z-index:200;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg)}}
+
+/* ===== Responsive ===== */
+@media (max-width:900px){
+  .app,.app.collapsed{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:fixed;left:0;top:0;width:288px;transform:translateX(-100%);transition:transform .25s ease;box-shadow:var(--shadow-lg)}
+  .app.nav-open .sidebar{transform:none}
+  .app.collapsed .brand{grid-template-columns:36px 1fr;padding:0 18px;justify-content:stretch}
+  .app.collapsed .brand-text,.app.collapsed .nav-label,.app.collapsed .nav-group-title{display:revert}
+  .app.collapsed .brand-text{display:grid}
+  .app.collapsed .nav-item{grid-template-columns:20px 1fr;justify-content:stretch;padding:8px 12px}
+  .sb-toggle{display:none}
+  .backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:35;opacity:0;pointer-events:none;transition:opacity .25s}
+  .app.nav-open .backdrop{opacity:1;pointer-events:auto}
+  .menu-btn{display:grid!important}
+  .topbar{padding:0 14px}
+}
+@media (max-width:700px){
+  .page{padding:24px 18px 90px}
+  .title{font-size:28px}
+  .lead{font-size:16.5px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--border)}
+  .topic-body{padding:4px 16px 18px}
+  .topic-head{grid-template-columns:38px minmax(0,1fr) auto;gap:10px;padding:12px}
+  .topic-head .chev{display:none}
+  .two{grid-template-columns:1fr}
+  .mrow{grid-template-columns:1fr}
+  .crash-card{padding:22px}
+  .cc-head h2{font-size:22px}
+  .fc-face{padding:24px}
+  .fc-q{font-size:21px}
+  .levels{grid-template-columns:1fr 1fr}
+  .hist-row{grid-template-columns:1fr auto;}
+  .hist-row .hide-m{display:none}
+  .em-row{grid-template-columns:1fr}
+  .hub span{display:none}
+  .hub{width:38px;padding:0}
+  .hero{padding:56px 0 40px}
+  .exam-bar{grid-template-columns:auto 1fr}
+  .exam-bar .btn{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Navigation">
+    <a class="brand" href="#home"><span class="logo" id="logo"></span><span class="brand-text"><b>LernApp</b><small>Persönlichkeitspsychologie</small></span></a>
+    <nav class="sb-scroll" id="nav"></nav>
+    <button class="sb-toggle" id="sbToggle" aria-label="Seitenleiste ein- oder ausklappen"></button>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="iconbtn sm menu-btn" id="menuBtn" aria-label="Menü öffnen"></button>
+      <div class="crumb" id="crumb"></div>
+      <div class="top-actions">
+        <a class="btn secondary sm hub" id="hubBtn" href="https://geniiiiiiiiiiiiiiiiiiiiiiii.github.io/lernapp/" title="Zurück zum LernHub"></a>
+        <button class="iconbtn sm" id="themeBtn" aria-label="Dark Mode umschalten (Taste D)" title="Dark Mode (Taste D)"></button>
+      </div>
+    </header>
+    <main class="page" id="page"></main>
+  </div>
+</div>
+<button class="totop" id="totop" aria-label="Nach oben"></button>
+
+<script>
+'use strict';
+
+/* ================= Icons ================= */
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  zap:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',
+  list:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  cards:'<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  brain:'<path d="M9.5 3.5A3 3 0 0 0 6.5 6a3 3 0 0 0-2.5 4.5A3 3 0 0 0 5 15a3 3 0 0 0 4.5 4 2.5 2.5 0 0 0 2.5-2V5.5a2 2 0 0 0-2.5-2z"/><path d="M14.5 3.5A3 3 0 0 1 17.5 6a3 3 0 0 1 2.5 4.5A3 3 0 0 1 19 15a3 3 0 0 1-4.5 4 2.5 2.5 0 0 1-2.5-2"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  chart:'<path d="M3 21h18"/><path d="M7 17v-6M12 17V5M17 17v-9"/>',
+  arrowL:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  chevR:'<path d="m9 6 6 6-6 6"/>',
+  chevL:'<path d="m15 6-6 6 6 6"/>',
+  chevD:'<path d="m6 9 6 6 6-6"/>',
+  check:'<path d="M5 12.5 10 17 19 7"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  ext:'<path d="M10 14 3 21"/><path d="M3 14v7h7"/><path d="M14 3h7v7"/><path d="M21 3l-7 7"/>',
+  back:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
+  shuffle:'<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+  quote:'<path d="M7 7h4v4c0 3-1.5 5-4 6"/><path d="M14 7h4v4c0 3-1.5 5-4 6"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  phone:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  heart:'<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+  sprout:'<path d="M12 21v-9"/><path d="M12 12C12 7.5 9 5 4 5c0 4.5 3 7 8 7z"/><path d="M12 14c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5z"/>',
+  ice:'<path d="M2 13h20"/><path d="m7 13 3-7 2 3 2-4 3 8"/><path d="M5 13l3 8h8l3-8"/>',
+  sidebar:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'
+};
+function icon(n, cls){ return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>'; }
+
+/* ================= Helpers ================= */
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s || '').trim().toLowerCase().replace(/[«»"'.!?,]/g, '').replace(/\s+/g, ' ');
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const grade = p => Math.max(1, Math.min(6, Math.round((1 + 5 * p) * 4) / 4));
+const fmtGrade = g => g.toFixed(2).replace(/0$/, '').replace(/\.0$/, '');
+const fmtTime = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+const nowStr = () => { const d = new Date(); return d.toLocaleDateString('de-CH', {day:'2-digit', month:'2-digit'}) + ', ' + d.toLocaleTimeString('de-CH', {hour:'2-digit', minute:'2-digit'}); };
+const isRight = (val, answers) => answers.some(a => norm(a) === norm(val));
+
+const BOXICON = {green:'check', red:'alert', blue:'info', amber:'alert', purple:'quote'};
+const box = (t, title, html) => `<div class="box ${t}">${icon(BOXICON[t])}<div><strong>${title}</strong>${html}</div></div>`;
+const def = (term, text, ex) => `<div class="def"><b>${term}</b><p>${text}</p>${ex ? `<p class="ex">${ex}</p>` : ''}</div>`;
+const ueben = (q, a) => `<details class="ueben"><summary><span><span class="q-pre">Zum Üben</span>${q}</span><span class="ans-label">Antwort zeigen</span></summary><div class="answer">${a}</div></details>`;
+const steps = (arr, key) => `<div class="steps">${arr.map((s, i) => `<div class="step${i === key ? ' key' : ''}"><span class="dot"></span><span>${s}</span></div>`).join('')}</div>`;
+const tbl = (h, rows) => `<div class="tbl"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const ul = arr => `<ul class="ul">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+
+/* ================= Content: Crash Course ================= */
+const CRASH = [
+  {icon:'user', label:'Einführung', title:'Begriff «Persönlichkeit»', points:[
+    'Persönlichkeit ist die <b>einzigartige Struktur</b> relativ stabiler Merkmale eines Menschen.',
+    'Merkmale sind <b>relativ konstant, aber veränderbar</b>, individuell, zeitstabil und situationsübergreifend.',
+    '«Charakter» wird im Alltag zu stark bewertet. Darum sagt die Wissenschaft <b>Persönlichkeit</b>.',
+    'Die Persönlichkeit ist nicht direkt beobachtbar, nur über das Verhalten erschliessbar. Deshalb gibt es <b>verschiedene Theorien</b>.'
+  ]},
+  {icon:'chart', label:'Big Five', title:'Faktorenanalyse und OCEAN', points:[
+    'Die <b>Faktorenanalyse</b> fasst viele Eigenschaften statistisch zu wenigen Faktoren zusammen.',
+    '<b>Eysenck:</b> zwei Dimensionen, emotional stabil ↔ instabil und introvertiert ↔ extravertiert.',
+    '<b>OCEAN:</b> Offenheit, Gewissenhaftigkeit, Extraversion, Verträglichkeit, Neurotizismus.',
+    'Jeder Mensch hat bei allen fünf Faktoren eine bestimmte Ausprägung (<b>Dimension</b>).'
+  ]},
+  {icon:'phone', label:'Big Five', title:'Daten und Social Media', points:[
+    '<b>Kosinski:</b> Likes, Fotos, Kontakte und Handysensoren verraten das OCEAN-Profil.',
+    'Das Smartphone ist ein <b>riesiger psychologischer Fragebogen</b>.',
+    '<b>Menschensuchmaschine:</b> gezielt Menschen mit einem bestimmten Profil suchen. Missbrauch bei <b>Cambridge Analytica</b> (Wahlmanipulation).',
+    '<b>Algorithmen</b> machen süchtig und führen Jugendliche schnell zu problematischen Inhalten (Avatar «Lili»).'
+  ]},
+  {icon:'sprout', label:'Rogers', title:'Personenzentrierte Theorie', points:[
+    'Der Mensch ist <b>von Grund auf gut</b> und hat eine <b>Tendenz zur Aktualisierung</b>.',
+    '<b>Selbstkonzept:</b> Real-Selbst und Ideal-Selbst. Es entsteht durch die Bezugspersonen.',
+    '<b>Kongruenz</b> (Erleben = Selbstkonzept) ist gesund, <b>Inkongruenz</b> führt zu Fehlentwicklung.',
+    'Ein <b>starres</b> Selbstkonzept wehrt ab durch <b>Verleugnung</b> oder <b>Verzerrung</b>.',
+    'Erziehung: <b>Wertschätzung, Echtheit, Verstehen</b>.'
+  ]},
+  {icon:'layers', label:'Freud', title:'Instanzen und Dynamik', points:[
+    'Verhalten wird von <b>unbewussten Trieben</b> gesteuert und ist durch die Lebensgeschichte bestimmt.',
+    '<b>Eisberg:</b> bewusst, vorbewusst, unbewusst (grösster Teil).',
+    '<b>Es</b> = Lustprinzip, <b>Ich</b> = Realitätsprinzip, <b>Über-Ich</b> = Moralitätsprinzip.',
+    'Das Ich vermittelt zwischen Es, Über-Ich und <b>Realität</b> (keine Instanz).',
+    '<b>Ich-Stärke</b> = Gleichgewicht, <b>Ich-Schwäche</b> = Ungleichgewicht.'
+  ]},
+  {icon:'shield', label:'Freud', title:'Angst und Abwehr', points:[
+    'Konflikt führt zu Angst: <b>neurotische Angst</b> (Es), <b>Gewissensangst</b> (Über-Ich), <b>Realangst</b> (Realität).',
+    '<b>Abwehrmechanismen</b> sind unbewusste Schutzmassnahmen des Ichs. Grundform: <b>Verdrängung</b>.',
+    'Lernziel S. 159: die ersten drei, z. B. <b>Projektion, Reaktionsbildung, Verschiebung</b>.',
+    'Fehlformen der Erziehung (zu wenig oder zu viel Triebbefriedigung) führen zu <b>Fixierung</b> oder <b>Regression</b>.'
+  ]}
+];
+
+/* ================= Content: Standard ================= */
+const STD = [
+  {id:'s1', cat:'Einführung', icon:'user', title:'Begriff «Persönlichkeit»', sub:'Merkmale und Struktur', html:`
+    <p>Persönlichkeit ist die <b>einzigartige Struktur</b> relativ stabiler Merkmale eines Menschen.</p>
+    ${def('Charakter','Die individuelle Erscheinung und Wesensart eines Menschen, erworben aus Erbanlagen unter dem Einfluss der Umwelterfahrungen. Im Alltag wird «Charakter» zu sehr bewertet. Darum spricht die Wissenschaft von <b>Persönlichkeit</b>.')}
+    <h4>Persönlichkeitsmerkmale (Wesenszüge)</h4>
+    ${ul(['relativ konstant, aber nicht starr, sondern veränderbar (z. B. Intelligenz, Interessen, Einstellungen, Gefühle)','individuell unterschiedlich ausgeprägt','relativ zeitstabil und situationsübergreifend'])}
+    ${box('blue','Gedankliches Konstrukt','<p>Die Persönlichkeitsstruktur ist nicht direkt beobachtbar, sondern nur über das Verhalten erschliessbar. Darum gibt es verschiedene Persönlichkeitstheorien.</p>')}
+  `},
+  {id:'s2', cat:'Big Five', icon:'grid', title:'Faktorenanalyse und Eysenck', sub:'Wesenszug, Dimension, Faktor', html:`
+    ${def('Wesenszug','Ein über längere Zeit und über Situationen hinweg gezeigtes Merkmal, z. B. eine aufgeschlossene Persönlichkeit.')}
+    ${def('Dimension','Die unterschiedliche Ausprägung eines Wesenszugs.')}
+    ${def('Faktoren','Durch mathematisch-statistische Verfahren werden viele Eigenschaften zu wenigen zentralen Eigenschaftsdimensionen zusammengefasst.')}
+    <h4>Modell von Eysenck</h4>
+    <p>Zwei Dimensionen: <b>emotional stabil ↔ instabil</b> und <b>introvertiert ↔ extravertiert</b>.</p>
+    ${tbl(['Typ','Lage'],[['Melancholisch','instabil und introvertiert'],['Cholerisch','instabil und extravertiert'],['Phlegmatisch','stabil und introvertiert'],['Sanguinisch','stabil und extravertiert']])}
+  `},
+  {id:'s3', cat:'Big Five', icon:'chart', title:'Das Big-Five-Modell (OCEAN)', sub:'Fünf Faktoren und Anwendung', html:`
+    <p>Das aktuelle, bekannteste und verbreitetste Modell: fünf Faktoren mit je unterschiedlicher Ausprägung.</p>
+    ${tbl(['Faktor','Typisch bei hoher Ausprägung'],[['Offenheit für Erfahrungen','neugierig, wissbegierig, fantasievoll'],['Gewissenhaftigkeit','sorgfältig, zuverlässig, pflichtbewusst'],['Extraversion','aktiv, gesellig, heiter'],['Verträglichkeit','mitfühlend, verständnisvoll, kooperativ'],['Neurotizismus','tief: ausgeglichen, stressresistent']])}
+    <p><b>Anwendung:</b> Berufsberatung, Bewerbungsverfahren, forensische Psychiatrie, Partnersuche-Plattformen, personalisierte Werbung, Forschung, Schule, Management.</p>
+    ${ueben('Für welchen Faktor stehen die Eigenschaften «sorgfältig, ordentlich, pflichtbewusst»?','Gewissenhaftigkeit (Conscientiousness).')}
+  `},
+  {id:'s4', cat:'Big Five', icon:'phone', title:'Big Five, Daten und Social Media', sub:'Tagi-Artikel und SRF-Doku', html:`
+    ${ul(['<b>Kosinski</b> ordnet Menschen anhand von Likes, Porträtfotos, Anzahl Kontakten (Extraversion) oder dem Bewegungssensor (emotionale Instabilität) den OCEAN-Kriterien zu.','Das Smartphone ist ein <b>gewaltiger psychologischer Fragebogen</b>.','<b>Menschensuchmaschine:</b> Man kann auch gezielt nach Menschen mit einem bestimmten Profil suchen.','<b>Cambridge Analytica:</b> Daten von 50 Mio. Facebook-Nutzern, Wahlmanipulation durch personalisierte Werbung in den USA.'])}
+    <h4>Die Social Media Falle (SRF)</h4>
+    ${ul(['Ein <b>Algorithmus</b> ist eine genaue Beschreibung von Abläufen. Er berechnet aus unserem Verhalten, welche Beiträge wir sehen.','Social Media hat <b>Suchtcharakter</b>. Der Avatar «Lili» (13) landet innert Minuten bei Inhalten zu Selbstverletzung.','2024 müssen sich die Chefs der grossen Plattformen vor dem US-Senat verantworten: Kinder sind zu wenig geschützt.'])}
+    <div class="two">${box('green','Chancen','<p>Vernetzung, Kommunikation</p>')}${box('red','Risiken','<p>Cybermobbing, Schuldenfalle, Suchtpotenzial</p>')}</div>
+  `},
+  {id:'s5', cat:'Rogers', icon:'sprout', title:'Rogers: Menschenbild und Selbstkonzept', sub:'Aktualisierung, Real- und Ideal-Selbst', html:`
+    ${box('purple','Grundgedanke','<p>«Der Mensch ist von Grund auf gut!»</p>')}
+    ${def('Tendenz zur Aktualisierung','Angeborenes Bestreben, die eigenen Entwicklungsmöglichkeiten zu erhalten, zu entfalten und zu verwirklichen. Streben nach Unabhängigkeit und Selbstbestimmung.')}
+    ${def('Selbstkonzept','Wahrnehmungen und Erfahrungen verdichten sich zum Selbst: Meinungen und Bewertungen über sich und die Umwelt. Real-Selbst = tatsächliches Bild von sich. Ideal-Selbst = wie man selbst oder andere einen gerne hätten.')}
+    ${tbl(['','Wertschätzung','Geringschätzung'],[['Selbstachtung','hoch','gering'],['Selbstkonzept','flexibel, Erfahrungen werden integriert','starr, Erfahrungen werden abgewehrt']])}
+    ${ueben('Claudia (15) hörte immer «Das kannst du nicht!». Welches Selbstkonzept entsteht?','Ein negatives, eher starres Selbstkonzept: Sie sieht sich als unbegabt und ungeschickt und wird neuen Situationen eher ausweichen.')}
+  `},
+  {id:'s6', cat:'Rogers', icon:'heart', title:'Rogers: Kongruenz, Abwehr und Erziehung', sub:'Gesunde und gestörte Entwicklung', html:`
+    ${ul(['<b>Kongruenz:</b> Organismisches Erleben und Selbstkonzept stimmen überein. Folge: gesunde Entwicklung.','<b>Inkongruenz:</b> Sie stimmen nicht überein. Folge: Selbstentfremdung, seelische Fehlentwicklung.'])}
+    <h4>Abwehr bei starrem Selbstkonzept</h4>
+    ${def('Verleugnung','Die bedrohliche Erfahrung wird ignoriert und vom Bewusstsein ausgeschlossen.')}
+    ${def('Verzerrung','Die Bedeutung der Erfahrung wird verändert, bis sie wieder zum Selbstkonzept passt.')}
+    <p><b>Fehlentwicklung:</b> Ein aktuelles Ereignis trifft auf ein starres Selbstkonzept und eine bestehende Inkongruenz. Das führt zu einem inneren Konflikt mit Symptomen.</p>
+    <p><b>Erziehung:</b> bedingungslose Wertschätzung, Echtheit, Verstehen, fördernde nicht dirigierende Tätigkeiten, Trennung von Person und Sache.</p>
+  `},
+  {id:'s7', cat:'Freud', icon:'layers', title:'Freud: Grundannahmen und Instanzen', sub:'Eisbergmodell und Instanzenmodell', html:`
+    <p>Der Mensch ist ein <b>festgelegtes Wesen</b>: Verhalten wird von unbewussten Trieben gesteuert und ist durch die Lebensgeschichte bestimmt (determiniert).</p>
+    ${ul(['<b>Bewusst:</b> Zahlen, Daten, Fakten','<b>Vorbewusst:</b> nicht spontan, aber wieder voll zugänglich','<b>Unbewusst:</b> nicht oder nicht mehr zugänglich (grösster Teil des Eisbergs)'])}
+    ${tbl(['Instanz','Prinzip','Inhalt'],[['Es','Lustprinzip','Triebe, Wünsche, Bedürfnisse'],['Ich','Realitätsprinzip','vermittelt, prüft die Realität, wehrt ab'],['Über-Ich','Moralitätsprinzip','Normen, Werte, Moral, Gewissen']])}
+    ${box('amber','Achtung','<p>Die Realität ist <b>keine Instanz</b>, sondern eine Anforderung an das Ich.</p>')}
+  `},
+  {id:'s8', cat:'Freud', icon:'shield', title:'Freud: Dynamik, Angst und Abwehr', sub:'Ich-Stärke, Angstarten, Erziehung', html:`
+    ${ul(['<b>Ich-Stärke:</b> Das Ich bringt die Anforderungen in Einklang, es herrscht Gleichgewicht.','<b>Ich-Schwäche:</b> Es, Über-Ich oder Realität siegen über das Ich.'])}
+    ${tbl(['Angstart','Angst vor'],[['Neurotische Angst','den Ansprüchen des Es'],['Gewissensangst','den Forderungen des Über-Ichs'],['Realangst','der Realität']])}
+    ${def('Abwehrmechanismen','Unbewusste Schutzmassnahmen des Ichs gegen bedrohliche, angstauslösende Erlebnisse. Grundform: Verdrängung. Lernziel: die ersten drei auf Hobmair S. 159.')}
+    <p><b>Fehlformen der Erziehung:</b> Autoritäre oder vernachlässigende Erziehung bringt zu wenig Triebbefriedigung, Verwöhnung zu viel. Beides kann zu <b>Fixierung</b> (Steckenbleiben) oder <b>Regression</b> (Zurückfallen) führen.</p>
+    ${ueben('Sigmund (9) möchte ein Spielzeugauto, hat aber kein Geld. Wie löst ein starkes Ich den Konflikt?','Es sucht einen Kompromiss zwischen Es (Auto sofort), Über-Ich (Stehlen verboten) und Realität (kein Geld): z. B. Taschengeld sparen oder sich das Auto wünschen.')}
+  `}
+];
+
+/* ================= Content: Full ================= */
+const FULL = [
+  {id:'f1', cat:'Einführung', icon:'target', title:'Ziele und Begriff «Persönlichkeit»', sub:'Charakter oder Persönlichkeit?', html:`
+    <p>Persönlichkeit ist die <b>einzigartige Struktur</b> relativ stabiler Merkmale eines Menschen.</p>
+    <h4>Ziele des Themas</h4>
+    ${ul(['Menschliches Erleben und Verhalten aus Sicht der Persönlichkeitspsychologie verstehen und beschreiben','Ausgewählte Persönlichkeitstheorien kennen, beschreiben und anwenden','Die aktuelle Bedeutung der Persönlichkeitspsychologie reflektieren und beurteilen'])}
+    <h4>Charakter und Persönlichkeit</h4>
+    ${def('Charakter','Die individuelle Erscheinung und Wesensart eines Menschen, die er im Laufe seines Lebens aus seinen Erbanlagen unter dem Einfluss der Umwelterfahrungen erworben hat.')}
+    ${box('purple','Warum «Persönlichkeit»?','<p>«Charakter» wird in der Alltagssprache zu sehr bewertet (guter oder schlechter Charakter). Deshalb wurde der Begriff in der Wissenschaft durch <b>Persönlichkeit</b> ersetzt.</p>')}
+    ${ueben('Erkläre in eigenen Worten, warum die Psychologie lieber von «Persönlichkeit» spricht.','«Charakter» ist im Alltag wertend gemeint. «Persönlichkeit» beschreibt einen Menschen neutral, ohne ihn zu beurteilen.')}
+  `},
+  {id:'f2', cat:'Einführung', icon:'user', title:'Persönlichkeitsmerkmale und -struktur', sub:'Wesenszüge und Einzigartigkeit', html:`
+    <p>Es gibt keine einheitliche Definition von Persönlichkeit. Gemeinsam sind aber weitgehend folgende Aspekte:</p>
+    ${def('Persönlichkeitsmerkmale (Wesenszüge)','Sie sind relativ konstant, aber nicht starr, sondern auch veränderbar.','Beispiele: Intelligenz, Begabungen, Fähigkeiten, Interessen, Einstellungen, Werthaltungen, Bedürfnisse, Gefühle und Stimmungen')}
+    ${tbl(['Eigenschaft','Bedeutung'],[['individuell','bei jedem Menschen unterschiedlich entwickelt und ausgeprägt'],['relativ zeitstabil','bleibt über längere Zeit ähnlich'],['situationsübergreifend','zeigt sich in verschiedenen Situationen']])}
+    <h4>Einzigartige Persönlichkeitsstruktur</h4>
+    ${ul(['Die Merkmale stehen in einer bestimmten <b>Struktur</b> zueinander. Diese macht die Einzigartigkeit und Unverwechselbarkeit eines Menschen aus.','Sie zeigt sich z. B. im Aussehen, in der Problemlösefähigkeit, in Meinungen, Interessen, Wünschen, Gefühlen und im Verhalten.','Beispiel: Ein Mensch reagiert eher ängstlich, ein anderer eher selbstsicher.'])}
+    ${box('blue','Ein gedankliches Konstrukt','<p>Die Persönlichkeitsstruktur kann nicht direkt beobachtet werden. Sie lässt sich nur indirekt über das Verhalten erschliessen. Deshalb sind verschiedene Grundannahmen möglich und es gibt <b>verschiedene Persönlichkeitstheorien</b>.</p>')}
+    ${ueben('Warum gibt es nicht nur eine, sondern mehrere Persönlichkeitstheorien?','Weil die Persönlichkeit nicht direkt beobachtbar ist. Sie ist ein gedankliches Konstrukt, das man aus dem Verhalten erschliesst. So sind verschiedene Grundannahmen möglich.')}
+  `},
+  {id:'f3', cat:'Big Five', icon:'chart', title:'Wesenszug, Dimension, Faktor', sub:'Grundlagen der Faktorenanalyse', html:`
+    <p>Faktorenanalytische Modelle beschreiben die Persönlichkeit über wenige Grunddimensionen.</p>
+    ${def('Wesenszug','Ein über längere Zeit und über Situationen hinweg gezeigtes Merkmal.','Beispiel: eine aufgeschlossene Persönlichkeit')}
+    ${def('Dimension','Die unterschiedliche Ausprägung eines Wesenszugs.')}
+    ${def('Faktoren','Durch mathematisch-statistische Verfahren wird eine Vielzahl von Eigenschaften auf eine begrenzte Anzahl zentraler Eigenschaftsdimensionen zusammengefasst. Diese heissen Faktoren.')}
+    ${box('green','Ziel der Faktorenanalyse','<p>Einige wenige Faktoren oder Dimensionen ermitteln, um sinnvolle Klassifizierungen der Persönlichkeit vorzunehmen.</p>')}
+    ${ueben('Nenne ein eigenes Beispiel für einen Wesenszug und erkläre, was dabei die Dimension ist.','Z. B. Aufgeschlossenheit: Wer über längere Zeit und in vielen Situationen offen auf andere zugeht, zeigt diesen Wesenszug. Die Dimension beschreibt, wie stark er ausgeprägt ist, von wenig bis sehr aufgeschlossen.')}
+  `},
+  {id:'f4', cat:'Big Five', icon:'grid', title:'Das Modell von Eysenck', sub:'Zwei Dimensionen, vier Typen', html:`
+    <p>Eysenck führte alle relevanten Eigenschaften auf <b>zwei Dimensionen</b> zurück:</p>
+    ${ul(['<b>emotional stabil ↔ instabil</b>','<b>introvertiert ↔ extravertiert</b>'])}
+    <p>Im Persönlichkeitszirkel ergeben sich daraus vier Typen:</p>
+    ${tbl(['Typ','Lage','Beispiel-Eigenschaften'],[['Melancholisch','instabil und introvertiert','launisch, ängstlich, rigide, nüchtern, pessimistisch, reserviert, ungesellig, still'],['Cholerisch','instabil und extravertiert','empfindlich, unruhig, aggressiv, erregbar, wechselhaft, optimistisch, impulsiv, aktiv'],['Phlegmatisch','stabil und introvertiert','passiv, sorgfältig, nachdenklich, friedlich, kontrolliert, zuverlässig, ausgeglichen'],['Sanguinisch','stabil und extravertiert','gesellig, kontaktfreudig, gesprächig, aufgeschlossen, locker, lebhaft, sorglos']])}
+    ${ueben('Lena ist gesellig, gesprächig und meistens sorglos. Welchem Typ nach Eysenck entspricht sie?','Sanguinisch: emotional stabil und extravertiert.')}
+    ${ueben('Tim ist leicht erregbar, impulsiv und aktiv. Welcher Typ?','Cholerisch: emotional instabil und extravertiert.')}
+  `},
+  {id:'f5', cat:'Big Five', icon:'chart', title:'Das Big-Five-Modell (OCEAN)', sub:'Fünf Faktoren, Einordnung, Anwendung', html:`
+    <p>Das Fünf-Faktoren-Modell der Persönlichkeit («Big Five») ist das aktuelle, bekannteste und verbreitetste Modell. Es hat fünf Faktoren mit je unterschiedlichen Ausprägungen.</p>
+    ${tbl(['Faktor','Typische Eigenschaften'],[['<b>O</b>ffenheit für Erfahrungen','zielstrebig, neugierig, wissbegierig, fantasievoll, unternehmungslustig'],['<b>C</b> Gewissenhaftigkeit (Conscientiousness)','sorgfältig, zuverlässig, strukturiert, ordentlich, pflichtbewusst, umsichtig'],['<b>E</b>xtraversion','aktiv, freundlich, offen, gesellig, heiter'],['<b>A</b> Verträglichkeit (Agreeableness)','mitfühlend, verständnisvoll, kooperativ, entgegenkommend'],['<b>N</b>eurotizismus','tiefe Ausprägung: ausgeglichen, stressresistent']])}
+    ${box('amber','Ergänzung (nicht aus den Unterlagen)','<p>Die Folie zu Neurotizismus war abgeschnitten. Eine <b>hohe</b> Ausprägung bedeutet: emotional labil, ängstlich, leicht gestresst.</p>')}
+    <h4>Eigene Einordnung</h4>
+    <p>Im Unterricht: Selbsteinschätzung mit Hobmair S. 243, Austausch mit einer Kollegin und Kurztest von Samuel Gosling (NZZ Folio «Wer sind Sie?»). Fragen dazu: Stimmt das Ergebnis mit meiner Einschätzung überein? Wie kann ich es nutzen? Welchen Aussagegehalt hat es für mich?</p>
+    <h4>Anwendung</h4>
+    ${ul(['Berufs- und Laufbahnberatung','Bewerbungsverfahren','Forensische Psychiatrie','Partnersuche-Plattformen','Personalisierte Werbung','Psychologische Forschung, z. B. Stressforschung','Erziehungs- und Schulbereich','Management'])}
+    ${ueben('Nenne zwei Bereiche, in denen das Big-Five-Modell angewendet wird.','Z. B. Bewerbungsverfahren und Partnersuche-Plattformen. Weitere: Berufsberatung, forensische Psychiatrie, Werbung, Forschung, Schule, Management.')}
+  `},
+  {id:'f6', cat:'Big Five', icon:'phone', title:'Big Five als Menschensuchmaschine', sub:'Tagi-Artikel vom 20.3.18', html:`
+    <p>Ein Artikel im Tages-Anzeiger zeigt, wie das Big-Five-Modell mit digitalen Daten verbunden werden kann.</p>
+    ${ul(['<b>Hintergrund:</b> Eine «Magazin»-Geschichte (2016) über die Datenanalyse-Firma Cambridge Analytica löste weltweite Debatten aus. Die Firma ging fragwürdig mit Daten von 50 Millionen Facebook-Nutzern um.','<b>Michal Kosinski</b> und sein Team ordnen Menschen allein anhand ihrer Daten den OCEAN-Kriterien zu: über Likes, Porträtfotos, die Anzahl Social-Media-Kontakte (guter Indikator für Extraversion) oder den Bewegungssensor des Handys (korreliert mit emotionaler Instabilität).','Wir verraten auch etwas über uns, wenn wir offline sind.'])}
+    ${box('purple','Das Smartphone','<p>Laut Kosinski ist das Smartphone ein gewaltiger psychologischer Fragebogen, den wir konstant bewusst und unbewusst ausfüllen.</p>')}
+    ${def('Menschensuchmaschine','Es funktioniert auch umgekehrt: Man kann nicht nur aus Daten psychologische Profile erstellen, sondern gezielt nach Menschen mit einem bestimmten Profil suchen.','Beispiel: alle besorgten Familienväter, alle wütenden Introvertierten, alle unentschlossenen Demokraten')}
+    <h4>Manipulierbarkeit des Menschen</h4>
+    ${ul(['Personalisierte Werbung','Wahlmanipulation: Beim Skandal um Cambridge Analytica während der US-Wahlen wurde mit personalisierter Werbung manipuliert. Wenige Klicks im Internet liessen auf die Persönlichkeit schliessen. Das wissenschaftliche Verfahren dazu wurde gestohlen.'])}
+    ${box('red','Gefahr','<p>Kosinski warnt: Bei Missbrauch könnten seine Methoden «das Wohlergehen, die Freiheit oder sogar das Leben von Menschen» bedrohen.</p>')}
+    ${ueben('Nimm Stellung: Sollte es erlaubt sein, Menschen anhand ihrer Handydaten nach den Big Five einzuordnen?','Mögliche Antwort: Für Forschung oder freiwillige Tests kann es nützlich sein. Ohne Wissen der Person ist es gefährlich, weil sie gezielt manipuliert werden kann (Werbung, Wahlen). Wichtig: Meinung begründen und auf die Theorie beziehen.')}
+  `},
+  {id:'f7', cat:'Big Five', icon:'eye', title:'Die Social Media Falle', sub:'SRF-Dokumentation', html:`
+    <p>Die SRF-Dokumentation zeigt, wie Algorithmen das Verhalten von Kindern und Jugendlichen beeinflussen. Social Media hat <b>Suchtcharakter</b>.</p>
+    ${def('Algorithmus','Eine genaue Beschreibung von Abläufen, wie ein Kochrezept oder eine Bastelanleitung.','Social-Media-Apps werten z. B. aus: Welche Videos schaut die Person wie lange? Welche Videos gefallen ihr? Daraus berechnet der Algorithmus, welche Beiträge angezeigt werden.')}
+    <h4>Die dunkle Seite der Algorithmen</h4>
+    ${ul(['Jugendliche scrollen stundenlang. Was sie sehen, bestimmt der Algorithmus. Schnell gelangen sie zu problematischen Inhalten.','<b>Experiment:</b> Der Avatar «Lili» (13) wird innert weniger Minuten mit Inhalten zu Selbstverletzung und Suizid konfrontiert.','<b>Alexis:</b> Harmlose Fitness-Inhalte führten in eine Spirale aus Essstörung und Selbsthass. <b>Marie:</b> Fallbeispiel mit tragischem Suizid.'])}
+    <h4>Die Tech-Konzerne unter Druck</h4>
+    ${box('blue','Achtung, Verwechslungsgefahr','<p>In der Doku meint «Big Five» die fünf grossen Tech-Konzerne, nicht das Persönlichkeitsmodell.</p>')}
+    ${ul(['2024 müssen sich die Chefs von Meta, TikTok, Snapchat, Discord und X vor dem US-Senat verantworten. Kritik: Kinder sind unzureichend geschützt, Algorithmen haben teils mehr Einfluss als die Eltern.','Senatorin Marsha Blackburn: «Kinder haben bei Ihnen keine Priorität; sie sind Ihr Produkt.»','Whistleblowerin Frances Haugen legte jahrelange interne Forschung von Meta offen. Ein Teenager ist für Meta rund 270 Dollar wert.','Die Plattformen berufen sich auf veraltete Gesetze und vermeiden so Verantwortung.'])}
+    <h4>Gegenwehr: fünf Frauen</h4>
+    ${ul(['<b>Alexis</b> wirft Instagram vor, an ihren psychischen Problemen mitschuldig zu sein.','<b>Elisabet</b> bewegt in Spanien Zehntausende Eltern für eine handyfreie Jugend (Erfolg: Handyverbot an Schulen).','<b>Sofia</b>, Psychiaterin, behandelt Bildschirmsucht bei Kindern.','<b>Socheata</b> engagiert sich gegen Pädophile im Netz (Thema Cyberpädokriminalität, Verein Cameleon).','<b>Laure Boutron-Marmion</b>, Anwältin, will die Gesetze zum Schutz junger Nutzer ändern.'])}
+    <div class="two">${box('green','Chancen','<p>Vernetzung, Kommunikation</p>')}${box('red','Risiken','<p>Cybermobbing, Schuldenfalle, Suchtpotenzial, problematische Inhalte</p>')}</div>
+    ${ueben('Welche Verbindung gibt es zwischen dem Big-Five-Modell und den Algorithmen von Social Media?','Plattformen sammeln Daten über unser Verhalten (was wir schauen, liken, wie lange). Daraus lassen sich Persönlichkeitsprofile ableiten. Damit können Inhalte und Werbung gezielt auf uns zugeschnitten werden.')}
+  `},
+  {id:'f8', cat:'Rogers', icon:'sprout', title:'Rogers: Menschenbild und Aktualisierung', sub:'Der Mensch ist von Grund auf gut', html:`
+    <p>Carl Rogers (1902–1987) lebte und forschte in Kalifornien. Seine personenzentrierte Theorie ist das Ergebnis einer jahrzehntelangen therapeutischen Arbeit mit Patienten.</p>
+    ${box('purple','Grundgedanke','<p>«Der Mensch ist von Grund auf gut!» Der innerste Kern der menschlichen Natur ist positiv, sozial, vorwärtsgerichtet, rational und realistisch, konstruktiv und vertrauenswürdig. Jeder Mensch hat eine positive Entwicklungsrichtung.</p>')}
+    ${def('Tendenz zur (Selbst-)Aktualisierung','Das angeborene und beständige Bestreben jedes Organismus, seine Entwicklungsmöglichkeiten zu erhalten, zu entfalten und zu verwirklichen. Der Mensch strebt nach Unabhängigkeit und Selbstbestimmung.')}
+    ${def('Organismischer Bewertungsprozess','Erfahrungen werden aufgenommen und danach bewertet, inwieweit sie die Aktualisierung fördern oder einschränken.')}
+    ${ueben('Der Mensch: gut oder böse? Vergleiche Rogers mit Freud und nimm Stellung.','Rogers: von Grund auf gut, strebt nach Entfaltung. Freud: von unbewussten Trieben gesteuert und durch die Lebensgeschichte festgelegt. Eigene Meinung mit Beispielen begründen.')}
+  `},
+  {id:'f9', cat:'Rogers', icon:'user', title:'Rogers: Selbstkonzept und Selbstachtung', sub:'Real-Selbst, Ideal-Selbst, Fallbeispiel Claudia', html:`
+    ${def('Selbstkonzept (SK)','Die Wahrnehmungen und Erfahrungen verdichten sich mit der Zeit zum Selbst und bilden das Selbstkonzept. Es umfasst Wahrnehmungen, Meinungen und Bewertungen über sich selbst und die eigene Umwelt.')}
+    ${tbl(['Teil','Bedeutung'],[['Real-Selbst','das tatsächliche Bild, das man von sich hat (nicht ein objektiv reales Bild)'],['Ideal-Selbst','das Bewusstsein, wie man selbst oder andere einen gerne haben möchten']])}
+    <h4>Entstehung</h4>
+    <p>Ein Kleinkind beginnt sich im Spiegel zu erkennen. Erfahrungen mit und über die eigene Person, besonders Forderungen der erziehenden Bezugspersonen sowie Beziehungsbotschaften und Zuschreibungen, bilden und verändern das Selbstkonzept.</p>
+    <h4>Selbstkonzept und Selbstachtung</h4>
+    ${tbl(['','Wertschätzung','Geringschätzung'],[['führt zu','hoher Selbstachtung','geringer Selbstachtung'],['Folge','flexibles SK: aktuelle Erfahrungen können integriert werden','starres SK: aktuelle Erfahrungen können nicht integriert werden'],['Ergebnis','gesunde Entwicklung, man kann seinem wahren Selbst entsprechen','Abwehr von Erfahrungen, die dem SK widersprechen']])}
+    ${box('green','Bedingungslose positive Beachtung','<p>fördert die Entwicklung: hohe Selbstachtung, flexibles SK, man kann sich selbst verwirklichen.</p>')}
+    ${box('red','Keine oder an Bedingungen geknüpfte Beachtung','<p>hemmt die Entwicklung: keine Selbstachtung, man orientiert sich an Bewertungsbedingungen und kann seinem wahren Selbst nicht entsprechen.</p>')}
+    <h4>Fallbeispiel Claudia</h4>
+    <p>Die 15-jährige Claudia fühlt sich sehr unsicher, nicht besonders begabt und tollpatschig. Die Mutter sagte immer: «Du bist so furchtbar ungeschickt! Dich kann man zu nichts gebrauchen!» Auch im Kindergarten hiess es: «Lass das sein!», «Das kannst du nicht!»</p>
+    ${ueben('Welches Selbstkonzept entsteht bei Claudia, und wie wird sie mit neuen Situationen umgehen?','Ein negatives Selbstkonzept («Ich bin ungeschickt, ich kann nichts»). Es ist eher starr, weil es auf Geringschätzung beruht (geringe Selbstachtung). Claudia wird neue Situationen eher meiden oder unsicher angehen. Erfolge passen nicht zu ihrem SK und werden eher abgewehrt.')}
+  `},
+  {id:'f10', cat:'Rogers', icon:'heart', title:'Rogers: Kongruenz, Abwehr und Erziehung', sub:'Gesunde Entwicklung und Fehlentwicklung', html:`
+    ${tbl(['Begriff','Bedeutung','Folge'],[['Kongruenz','organismisches Erleben (Verkörperung der Aktualisierungstendenz) und Selbstkonzept stimmen überein','gesunde Entwicklung'],['Inkongruenz','organismisches Erleben und Selbstkonzept stimmen nicht überein','Selbstentfremdung, seelische Fehlentwicklungen']])}
+    ${box('blue','Beispiel','<p>Ein Kind hat gelernt, dass es immer artig und lieb sein muss. Gewisse Situationen können dann eine Inkongruenz auslösen, die zu einem inneren Konflikt führt.</p>')}
+    <h4>Neue Erfahrungen mit flexiblem SK</h4>
+    ${steps(['Aktuelle Erfahrung und SK stimmen nicht überein','Das SK wird an die Erfahrung angepasst (Integration)','SK und organismisches Erleben stimmen überein: Kongruenz','Entfaltung des «wahren» Selbst und der eigenen Entwicklungsmöglichkeiten','Gesunde seelische Entwicklung'], 4)}
+    <h4>Neue Erfahrungen mit starrem SK</h4>
+    <p>Keine Integration möglich. Die Erfahrung wird als Bedrohung erlebt und abgewehrt durch:</p>
+    ${def('Verleugnung','Bedrohliche Erfahrungen werden ignoriert und so vom Bewusstsein ausgeschlossen.')}
+    ${def('Verzerrung','Die Bedeutung der Erfahrung wird so verändert und entstellt, dass sie wieder mit dem Selbstkonzept übereinstimmt.','Beispiel aus dem Unterricht: ein Mann mit dem Selbstkonzept «Frauen finden mich nicht attraktiv»')}
+    <h4>Entstehung psychischer Fehlentwicklungen</h4>
+    ${steps(['Ein aktuelles Ereignis trifft auf ein starres SK (bedrohliche Erfahrungen werden abgewehrt)','und auf eine bestehende Inkongruenz zwischen SK und organismischem Erleben, die nicht aufgelöst werden kann','Das führt zu einem inneren Konflikt','Der Konflikt äussert sich in bestimmten Symptomen'], 2)}
+    <h4>Bedeutung für die Erziehung (förderliche Haltungen)</h4>
+    ${ul(['<b>Bedingungslose Wertschätzung</b>','<b>Echtheit</b>','<b>Verstehen</b>','<b>Fördernde, nicht dirigierende Tätigkeiten</b>','<b>Trennung von Person und Sache</b>'])}
+    ${ueben('Der Mann mit dem SK «Frauen finden mich nicht attraktiv» bekommt ein Kompliment. Wie könnte er es verzerren, wie verleugnen?','Verzerrung: «Sie sagt das nur aus Mitleid» oder «Sie macht sich lustig.» Verleugnung: Er überhört das Kompliment oder nimmt es gar nicht wahr.')}
+  `},
+  {id:'f11', cat:'Freud', icon:'ice', title:'Freud: Grundannahmen und Bewusstsein', sub:'Der Mensch als festgelegtes Wesen', html:`
+    <p>Sigmund Freud begründete vor gut 100 Jahren die Psychoanalyse. In der Therapie liegt der Patient auf der Couch.</p>
+    ${box('purple','Der dritte grosse Schock der Menschheitsgeschichte','<p>1. Die Erde steht nicht mehr im Zentrum des Universums. 2. Der Mensch stammt vom Affen ab. 3. Und nun soll er auch nicht mehr ausschliesslich durch die Vernunft geleitet sein! Das hatte enorme Auswirkungen auf die Gesellschaft.</p>')}
+    <h4>Grundannahmen: Der Mensch als festgelegtes Wesen</h4>
+    ${steps(['Bestimmte seelische Vorgänge sind dem Bewusstsein verborgen, bewusstseinsunfähig, unbewusst. Sie wirken jedoch auf unser Erleben und Verhalten.','Menschliches Verhalten wird durch Triebe erzeugt und gesteuert. Diese seelischen Kräfte und Motive sind der Person in der Regel nicht bewusst.','Jedes Verhalten ist seelisch bedingt (determiniert) und lässt sich nur aus der individuellen Lebensgeschichte eines Menschen erschliessen.'])}
+    <h4>Bewusstseinsebenen (Eisbergmodell)</h4>
+    ${tbl(['Ebene','Bedeutung','Beispiele'],[['Bewusst','Spitze des Eisbergs','Zahlen, Daten, Fakten'],['Vorbewusst','bewusstseinsfähige Vorgänge, nicht spontan, aber wieder voll zugänglich','Ängste, verdrängte Konflikte, Persönlichkeitsmerkmale'],['Unbewusst','alles, was dem Bewusstsein nicht oder nicht mehr zugänglich ist (grösster Teil)','traumatische Erlebnisse, Instinkte, psychosexuelle Entwicklung']])}
+    ${box('green','Neue Forschung','<p>Sie bestätigt die Bedeutung des Unbewussten und der Kindheitserfahrungen. Andere Teile, insbesondere die Triebelehre und die psychosexuelle Entwicklung nach Freud, haben heute keine oder nur begrenzte Gültigkeit.</p>')}
+  `},
+  {id:'f12', cat:'Freud', icon:'layers', title:'Freud: Instanzen und Dynamik', sub:'Es, Ich, Über-Ich und Beispiel Sigmund', html:`
+    ${tbl(['Instanz','Prinzip','Inhalt','Aufgabe'],[['Es','Lustprinzip','Triebe, Wünsche, Bedürfnisse','kündigt bestimmte Wünsche und Bedürfnisse beim Ich an'],['Ich','Realitätsprinzip','Gedanken, Handlungsmöglichkeiten, Realitätsbewusstsein','vermittelt zwischen Über-Ich und Es, überprüft die Realität, verwirklicht zugelassene Wünsche, wehrt nicht zugelassene ab'],['Über-Ich','Moralitätsprinzip','Normen, Werte, Moral, Gewissen','bewertet die Wünsche des Es und gibt dem Ich die Anweisung, ob sie zugelassen werden']])}
+    ${box('amber','Achtung: Die Realität ist keine Instanz','<p>Die Realität (Beschaffenheit und Forderungen der Aussenwelt) ist eine Anforderung, mit der sich das Ich auseinandersetzen muss.</p>')}
+    <h4>Dynamik: Ich-Stärke und Ich-Schwäche</h4>
+    ${def('Ich-Stärke','Das Ich kann die verschiedenen Anforderungen in Einklang bringen und sich gegenüber den beiden Instanzen und der Realität durchsetzen. Es herrscht ein Gleichgewicht zwischen den Persönlichkeitsinstanzen und der Realität.')}
+    ${def('Ich-Schwäche','Das Ich kann die Anforderungen nicht in Einklang bringen und sich nicht durchsetzen. Es entsteht ein Ungleichgewicht: Entweder siegt das Über-Ich, das Es oder die Realität über das Ich.')}
+    <h4>Beispiel Sigmund</h4>
+    <p>Sigmund (9) sieht im Kaufhaus Spielzeugautos und möchte unbedingt eines. Er hat aber kein Taschengeld mehr.</p>
+    ${tbl(['Seite','Was sie «sagt»'],[['Es','«Ich will das Auto jetzt, notfalls stehle ich es!»'],['Über-Ich','«Stehlen ist verboten!» und droht mit Schuldgefühlen'],['Realität','kein Geld, beim Stehlen könnte er erwischt werden'],['Ich (stark)','sucht einen Kompromiss: Taschengeld sparen, sich das Auto wünschen']])}
+    ${ul(['Siegt das <b>Es</b>: Er stiehlt und hat danach Schuldgefühle.','Siegt das <b>Über-Ich</b>: Er unterdrückt den Wunsch vollständig.'])}
+    ${ueben('Erfinde ein eigenes Beispiel für einen Konflikt zwischen Es, Über-Ich und Realität und zeige, wie ein starkes Ich ihn löst.','Z. B. Lara will am Abend vor der Prüfung an eine Party (Es). Ihr Über-Ich sagt: «Du musst lernen.» Realität: Prüfung am Morgen. Starkes Ich: Sie lernt zuerst und geht danach kurz hin, kommt aber früh nach Hause.')}
+  `},
+  {id:'f13', cat:'Freud', icon:'shield', title:'Freud: Angst, Abwehr und Erziehung', sub:'Angstarten, Abwehrmechanismen, Fehlformen', html:`
+    <p>Gerät das Ich in einen Konflikt zwischen Es, Über-Ich und Realität, reagiert es mit Angst.</p>
+    ${tbl(['Angstart','Angst vor ...'],[['Neurotische Angst','den Ansprüchen des Es'],['Gewissensangst','den Forderungen des Über-Ichs'],['Realangst','der Realität']])}
+    ${def('Abwehrmechanismen','Schutzmassnahmen des Ichs, die bedrohliche und angstauslösende Erlebnisse ausschalten, unbewusst machen und somit drohende Konflikte und Ängste vermeiden bzw. reduzieren. Das Ich wehrt nicht zugelassene Erlebnisinhalte aus Angst ab.')}
+    <p>Im Zentrum steht die <b>Verdrängung</b>. Weitere: Projektion, Reaktionsbildung, Verschiebung, Rationalisierung, Identifikation, Widerstand, Sublimierung, Fixierung und Regression.</p>
+    ${box('amber','Lernziel: nur die ersten drei auf Hobmair S. 159','<p>Prüfe im Buch, welche drei das sind. Auf der Folie stehen zuoberst Projektion, Reaktionsbildung und Verschiebung. Die folgenden Erklärungen sind eine <b>Ergänzung</b> und stammen nicht aus den Unterlagen.</p>')}
+    ${def('Projektion','Eigene unerwünschte Wünsche oder Eigenschaften werden anderen zugeschrieben.','Beispiel: «Nicht ich bin aggressiv, sondern er.»')}
+    ${def('Reaktionsbildung','Ein verbotener Wunsch wird ins Gegenteil verkehrt.','Beispiel: übertriebene Freundlichkeit gegenüber jemandem, den man eigentlich nicht mag')}
+    ${def('Verschiebung','Ein Trieb oder Gefühl richtet sich auf ein Ersatzobjekt.','Beispiel: Die Wut auf die Eltern wird am kleinen Bruder ausgelassen.')}
+    <h4>Fehlformen der Erziehung</h4>
+    ${steps(['Fehlformen der Erziehung wie Ablehnung, Vernachlässigung, Überbehütung, Verwöhnung oder autoritäre Erziehung, auch traumatische Erlebnisse','begünstigen ein Ungleichgewicht der Persönlichkeitsinstanzen zusammen mit der Realität: eine Ich-Schwäche','bewirken unangemessene Ängste und einen fortwährenden Einsatz von Abwehrmechanismen','führen zu innerpsychischen Spannungen, einem inneren Konflikt','äussern sich in Symptomen: psychische Störung bzw. Krankheit, realitätsunangepasstes Verhalten'], 1)}
+    ${tbl(['Erziehung','Folge'],[['autoritär, vernachlässigend, Laissez-faire','unzureichende Befriedigung der Triebwünsche: Triebfrustration'],['verwöhnend, überbehütend, verzärtelnd','exzessive Befriedigung der Triebwünsche']])}
+    <p>Beides kann führen zu:</p>
+    ${def('Fixierung','Verhaftetbleiben an Erlebens- und Verhaltensweisen, die in einer bestimmten Phase vorherrschen, oder an Objekten, die in dieser Phase eine wichtige Rolle spielen.')}
+    ${def('Regression','Zurückfallen auf eine in einer bestimmten Phase vorherrschende Erlebens- oder Verhaltensweise.')}
+    ${ueben('Vergleiche die Abwehr bei Freud mit der Abwehr bei Rogers.','Bei beiden schützt Abwehr vor Bedrohung. Freud: Das Ich wehrt aus Angst nicht zugelassene Triebwünsche ab (z. B. Verdrängung). Rogers: Ein starres Selbstkonzept wehrt Erfahrungen ab, die nicht dazu passen (Verleugnung, Verzerrung).')}
+  `}
+];
+
+/* ================= Content: Flashcards ================= */
+const FLASH = [
+  {cat:'Einführung', q:'Was versteht man unter Persönlichkeit?', a:'Die einzigartige Struktur relativ stabiler Merkmale eines Menschen. Sie ist nur indirekt über das Verhalten erschliessbar.'},
+  {cat:'Einführung', q:'Warum spricht die Wissenschaft von «Persönlichkeit» statt «Charakter»?', a:'Weil «Charakter» in der Alltagssprache zu sehr bewertet wird.'},
+  {cat:'Einführung', q:'Welche Eigenschaften haben Persönlichkeitsmerkmale?', a:'Relativ konstant, aber veränderbar, individuell unterschiedlich, relativ zeitstabil und situationsübergreifend.'},
+  {cat:'Big Five', q:'Was ist das Ziel der Faktorenanalyse?', a:'Viele Eigenschaften mit mathematisch-statistischen Verfahren zu wenigen zentralen Faktoren zusammenfassen, um die Persönlichkeit sinnvoll zu klassifizieren.'},
+  {cat:'Big Five', q:'Welche zwei Dimensionen nutzt Eysenck?', a:'Emotional stabil ↔ instabil und introvertiert ↔ extravertiert.'},
+  {cat:'Big Five', q:'Wofür steht OCEAN?', a:'Offenheit für Erfahrungen, Gewissenhaftigkeit (Conscientiousness), Extraversion, Verträglichkeit (Agreeableness), Neurotizismus.'},
+  {cat:'Big Five', q:'Was ist eine «Dimension»?', a:'Die unterschiedliche Ausprägung eines Wesenszugs.'},
+  {cat:'Medien', q:'Was ist die «Menschensuchmaschine»?', a:'Kosinskis Methode: Aus Daten psychologische Profile erstellen und umgekehrt gezielt nach Menschen mit einem bestimmten Profil suchen.'},
+  {cat:'Medien', q:'Was geschah bei Cambridge Analytica?', a:'Daten von 50 Mio. Facebook-Nutzern wurden für personalisierte Wahlwerbung in den USA genutzt: Wahlmanipulation.'},
+  {cat:'Medien', q:'Was ist ein Algorithmus?', a:'Eine genaue Beschreibung von Abläufen. Social-Media-Apps berechnen damit aus unserem Verhalten, welche Beiträge wir sehen.'},
+  {cat:'Rogers', q:'Wie lautet Rogers\' Grundgedanke?', a:'«Der Mensch ist von Grund auf gut!»'},
+  {cat:'Rogers', q:'Was ist die Tendenz zur Aktualisierung?', a:'Das angeborene Bestreben, die eigenen Entwicklungsmöglichkeiten zu erhalten, zu entfalten und zu verwirklichen. Streben nach Unabhängigkeit und Selbstbestimmung.'},
+  {cat:'Rogers', q:'Real-Selbst und Ideal-Selbst: Was ist der Unterschied?', a:'Real-Selbst = das tatsächliche Bild von sich. Ideal-Selbst = wie man selbst oder andere einen gerne hätten.'},
+  {cat:'Rogers', q:'Kongruenz und Inkongruenz?', a:'Kongruenz: organismisches Erleben und Selbstkonzept stimmen überein (gesund). Inkongruenz: Sie stimmen nicht überein (Fehlentwicklung).'},
+  {cat:'Rogers', q:'Verleugnung und Verzerrung?', a:'Verleugnung: Die Erfahrung wird ignoriert. Verzerrung: Ihre Bedeutung wird verändert, bis sie zum Selbstkonzept passt.'},
+  {cat:'Rogers', q:'Welche Haltungen fördern nach Rogers die Entwicklung?', a:'Bedingungslose Wertschätzung, Echtheit, Verstehen, fördernde nicht dirigierende Tätigkeiten, Trennung von Person und Sache.'},
+  {cat:'Freud', q:'Die drei Instanzen und ihre Prinzipien?', a:'Es: Lustprinzip. Ich: Realitätsprinzip. Über-Ich: Moralitätsprinzip.'},
+  {cat:'Freud', q:'Welche drei Angstarten gibt es nach Freud?', a:'Neurotische Angst (vor dem Es), Gewissensangst (vor dem Über-Ich), Realangst (vor der Realität).'},
+  {cat:'Freud', q:'Was sind Abwehrmechanismen?', a:'Unbewusste Schutzmassnahmen des Ichs gegen bedrohliche, angstauslösende Erlebnisse. Im Zentrum steht die Verdrängung.'},
+  {cat:'Freud', q:'Fixierung und Regression?', a:'Fixierung: Verhaftetbleiben in einer Phase. Regression: Zurückfallen in eine früher vorherrschende Erlebens- oder Verhaltensweise.'}
+];
+
+/* ================= Content: Matching ================= */
+const MATCH = [
+  {l:'Es', r:'Lustprinzip: Triebe, Wünsche, Bedürfnisse'},
+  {l:'Über-Ich', r:'Moralitätsprinzip: Normen, Werte, Gewissen'},
+  {l:'Ich', r:'Realitätsprinzip: vermittelt und prüft die Realität'},
+  {l:'Kongruenz', r:'Organismisches Erleben und Selbstkonzept stimmen überein'},
+  {l:'Verzerrung', r:'Eine Erfahrung wird umgedeutet, bis sie zum Selbstkonzept passt'},
+  {l:'Extraversion', r:'aktiv, freundlich, gesellig, heiter'},
+  {l:'Gewissenhaftigkeit', r:'sorgfältig, zuverlässig, pflichtbewusst'},
+  {l:'Faktorenanalyse', r:'fasst viele Eigenschaften statistisch zu wenigen Faktoren zusammen'}
+];
+
+/* ================= Content: Fill in the blank ================= */
+const FITB = [
+  {t:'Persönlichkeitsmerkmale sind relativ ___, aber auch veränderbar.', a:['konstant'], e:'Merkmale sind relativ konstant, aber nicht starr.'},
+  {t:'Eysenck führte alle Eigenschaften auf ___ Dimensionen zurück.', a:['zwei','2'], e:'Emotional stabil ↔ instabil und introvertiert ↔ extravertiert.'},
+  {t:'Das «N» im OCEAN-Modell steht für ___.', a:['Neurotizismus'], e:'O, C, E, A, N: Offenheit, Gewissenhaftigkeit, Extraversion, Verträglichkeit, Neurotizismus.'},
+  {t:'Das Smartphone ist laut Kosinski ein gewaltiger psychologischer ___.', a:['Fragebogen'], e:'Wir füllen ihn konstant bewusst und unbewusst aus.'},
+  {t:'Nach Rogers ist der Mensch von Grund auf ___.', a:['gut'], e:'«Der Mensch ist von Grund auf gut!»'},
+  {t:'Stimmen organismisches Erleben und Selbstkonzept überein, spricht man von ___.', a:['Kongruenz'], e:'Kongruenz führt zu einer gesunden Entwicklung.'},
+  {t:'Ein ___ Selbstkonzept kann neue Erfahrungen nicht integrieren.', a:['starres','starr'], e:'Ein starres SK wehrt Erfahrungen durch Verleugnung oder Verzerrung ab.'},
+  {t:'Das Es folgt dem ___.', a:['Lustprinzip'], e:'Es = Lustprinzip, Ich = Realitätsprinzip, Über-Ich = Moralitätsprinzip.'},
+  {t:'Das Ich folgt dem ___.', a:['Realitätsprinzip'], e:'Das Ich prüft die Realität und vermittelt zwischen Es und Über-Ich.'},
+  {t:'Im Zentrum der Abwehrmechanismen steht die ___.', a:['Verdrängung'], e:'Bedrohliche Erlebnisse werden unbewusst gemacht.'}
+];
+
+/* ================= Content: Quiz ================= */
+const QUIZ = {
+  easy:[
+    {q:'Wofür steht das «O» im OCEAN-Modell?', o:['Offenheit für Erfahrungen','Ordnungsliebe','Optimismus und Lebensfreude im Alltag','Organisationstalent'], e:'O steht für Offenheit für Erfahrungen: neugierig, wissbegierig, fantasievoll. Ordentlich sein gehört zur Gewissenhaftigkeit.'},
+    {q:'Welchem Prinzip folgt das Es?', o:['Lustprinzip','Realitätsprinzip','Moralitätsprinzip','Prinzip der Vernunft und Planung'], e:'Das Es will Triebe, Wünsche und Bedürfnisse befriedigen: Lustprinzip. Das Ich folgt dem Realitätsprinzip, das Über-Ich dem Moralitätsprinzip.'},
+    {q:'Wie sieht Carl Rogers den Menschen?', o:['Von Grund auf gut','Als von Trieben gesteuertes Wesen','Als von Natur aus egoistisch und gefährlich','Als leeres Blatt ohne Richtung'], e:'«Der Mensch ist von Grund auf gut!» Rogers sieht in jedem Menschen eine positive Entwicklungsrichtung.'},
+    {q:'Wer begründete die Psychoanalyse?', o:['Sigmund Freud','Carl Rogers','Hans Jürgen Eysenck','Michal Kosinski'], e:'Freud begründete vor gut 100 Jahren die Psychoanalyse. Rogers steht für die personenzentrierte Theorie, Eysenck für ein faktorenanalytisches Modell.'},
+    {q:'Warum spricht die Wissenschaft eher von «Persönlichkeit» als von «Charakter»?', o:['Weil «Charakter» im Alltag zu stark bewertet wird','Weil Charakter nur angeboren ist','Weil «Charakter» ein Fremdwort ist und im Deutschen ungenau verstanden wird','Weil Charakter nur das Aussehen meint'], e:'«Charakter» klingt im Alltag wertend (guter oder schlechter Charakter). «Persönlichkeit» ist neutral.'},
+    {q:'Welche Instanz enthält Normen, Werte und das Gewissen?', o:['Über-Ich','Es','Ich','Unbewusstes'], e:'Das Über-Ich folgt dem Moralitätsprinzip und enthält Normen, Werte, Moral und Gewissen.'},
+    {q:'Was ist ein Algorithmus?', o:['Eine genaue Beschreibung von Abläufen','Ein soziales Netzwerk für Jugendliche','Ein Persönlichkeitstest','Eine Sammlung von Fotos und Videos, die auf einem Server gespeichert ist'], e:'Ein Algorithmus ist eine genaue Beschreibung von Abläufen, wie ein Kochrezept. Social-Media-Apps berechnen damit, welche Beiträge man sieht.'},
+    {q:'Was bedeutet Kongruenz bei Rogers?', o:['Erleben und Selbstkonzept stimmen überein','Das Kind passt sich vollständig den Erwartungen seiner Eltern an','Erfahrungen werden abgewehrt','Real- und Ideal-Selbst sind identisch'], e:'Kongruenz heisst Übereinstimmung von organismischem Erleben und Selbstkonzept. Sie führt zu einer gesunden Entwicklung.'},
+    {q:'Welcher Teil ist im Eisbergmodell am grössten?', o:['Das Unbewusste','Das Bewusste','Das Vorbewusste','Das Über-Ich als Spitze des Eisbergs'], e:'Der grösste Teil des Eisbergs liegt unter Wasser: das Unbewusste. Nur die Spitze ist bewusst.'},
+    {q:'Welche Haltung gehört nach Rogers zu einer förderlichen Erziehung?', o:['Echtheit','Lob nur bei guten Leistungen','Strenge Kontrolle mit klaren Strafen bei Fehlern','Dirigierende Anleitung'], e:'Förderliche Haltungen: bedingungslose Wertschätzung, Echtheit, Verstehen, fördernde nicht dirigierende Tätigkeiten, Trennung von Person und Sache.'},
+    {q:'Welche Eigenschaft passt zu hoher Verträglichkeit?', o:['mitfühlend','ordentlich','gesellig','wissbegierig'], e:'Verträglichkeit: mitfühlend, verständnisvoll, kooperativ. Ordentlich = Gewissenhaftigkeit, gesellig = Extraversion, wissbegierig = Offenheit.'},
+    {q:'Was ist nach Freud KEINE Instanz der Persönlichkeit?', o:['Die Realität','Das Ich','Das Es','Das Über-Ich'], e:'Es gibt drei Instanzen: Es, Ich, Über-Ich. Die Realität ist eine Anforderung der Aussenwelt, mit der sich das Ich auseinandersetzen muss.'}
+  ],
+  medium:[
+    {q:'Was ist das Ziel der Faktorenanalyse?', o:['Viele Eigenschaften zu wenigen Faktoren zusammenfassen','Jeden Menschen in allen Einzelheiten möglichst vollständig beschreiben','Kranke von gesunden Persönlichkeiten unterscheiden','Angeborene Eigenschaften finden'], e:'Mit mathematisch-statistischen Verfahren werden viele Eigenschaften zu wenigen zentralen Dimensionen (Faktoren) zusammengefasst.'},
+    {q:'Jemand ist laut Eysenck emotional stabil und extravertiert. Welcher Typ ist das?', o:['Sanguinisch','Cholerisch','Phlegmatisch','Melancholisch'], e:'Stabil und extravertiert = sanguinisch (gesellig, locker, sorglos). Instabil und extravertiert wäre cholerisch.'},
+    {q:'Was gilt laut Tagi-Artikel als guter Hinweis auf Extraversion?', o:['Die Anzahl Social-Media-Kontakte','Der Bewegungssensor des Handys','Wie viele Fotos jemand löscht','Wie lange jemand nachts am Handy ist'], e:'Die Anzahl Kontakte ist ein guter Indikator für Extraversion. Der Bewegungssensor korreliert mit emotionaler Instabilität.'},
+    {q:'Was ist das Real-Selbst nach Rogers?', o:['Das tatsächliche Bild, das man von sich hat','Die Person, wie sie objektiv wirklich ist','Wie andere einen sehen','Wie man gerne wäre'], e:'Das Real-Selbst ist das tatsächliche Bild von sich, nicht ein objektiv reales Bild. Wie man gerne wäre, ist das Ideal-Selbst.'},
+    {q:'Claudia hörte als Kind oft «Das kannst du nicht!». Was ist nach Rogers am wahrscheinlichsten?', o:['Ein negatives, eher starres Selbstkonzept','Ein flexibles Selbstkonzept, weil sie früh mit Kritik umgehen lernte','Ein starkes Über-Ich mit Gewissensangst','Kongruenz von Erleben und Selbstkonzept'], e:'Geringschätzung führt zu geringer Selbstachtung und einem starren Selbstkonzept. Claudia sieht sich als ungeschickt und wird neue Situationen eher meiden.'},
+    {q:'Wovor fürchtet sich das Ich bei der Gewissensangst?', o:['Vor den Forderungen des Über-Ichs','Vor den Ansprüchen des Es','Vor der Realität','Vor anderen Menschen'], e:'Gewissensangst = Angst vor dem Über-Ich. Neurotische Angst = vor dem Es. Realangst = vor der Realität.'},
+    {q:'Was beschreibt Ich-Schwäche?', o:['Das Ich kann die Anforderungen nicht in Einklang bringen','Das Ich setzt sich gegen Es, Über-Ich und Realität durch','Das Es ist zu schwach','Das Über-Ich fehlt'], e:'Bei Ich-Schwäche entsteht ein Ungleichgewicht: Es, Über-Ich oder Realität siegen über das Ich.'},
+    {q:'Welche Folge hat eine verwöhnende, überbehütende Erziehung nach Freud?', o:['Exzessive Befriedigung der Triebwünsche','Triebfrustration','Ein flexibles Selbstkonzept','Zu wenig Befriedigung der Triebwünsche'], e:'Verwöhnung führt zu exzessiver Befriedigung. Autoritäre oder vernachlässigende Erziehung führt zu Triebfrustration. Beides kann Fixierung oder Regression auslösen.'},
+    {q:'Was bedeutet «vorbewusst»?', o:['Nicht spontan bewusst, aber wieder voll zugänglich','Dem Bewusstsein nicht mehr zugänglich','Alles, woran man gerade denkt','Angeborene Instinkte'], e:'Vorbewusst sind bewusstseinsfähige Vorgänge: nicht spontan da, aber wieder voll zugänglich.'},
+    {q:'Wie geht ein starres Selbstkonzept mit bedrohlichen Erfahrungen um?', o:['Durch Verleugnung oder Verzerrung','Es integriert sie und passt sich an','Durch Sublimierung','Es verdrängt sie ins Über-Ich'], e:'Ein starres SK kann die Erfahrung nicht integrieren. Es erlebt sie als Bedrohung und wehrt sie durch Verleugnung oder Verzerrung ab.'},
+    {q:'Was wurde Cambridge Analytica vorgeworfen?', o:['Wahlmanipulation durch personalisierte Werbung','Diebstahl von Kreditkartendaten','Versand von Gewaltvideos an Kinder','Zensur politischer Beiträge auf Facebook'], e:'Bei den US-Wahlen wurde mit personalisierter Werbung manipuliert. Wenige Klicks liessen auf die Persönlichkeit schliessen.'},
+    {q:'Was zeigte das SRF-Experiment mit dem Avatar «Lili» (13)?', o:['Sie landete innert Minuten bei Inhalten zu Selbstverletzung','Der Algorithmus schützte sie zuverlässig','Problematische Inhalte tauchten erst nach Wochen auf','Nur Erwachsene sehen problematische Inhalte'], e:'Innerhalb weniger Minuten wurde die fiktive 13-Jährige mit Inhalten zu Selbstverletzung und Suizid konfrontiert.'},
+    {q:'Jemand ist übertrieben freundlich zu einer Person, die er eigentlich nicht mag. Welcher Abwehrmechanismus ist das?', o:['Reaktionsbildung','Projektion','Verschiebung','Verleugnung'], e:'Reaktionsbildung: Ein verbotener Wunsch wird ins Gegenteil verkehrt. (Diese Erklärung ist eine Ergänzung, nicht aus den Unterlagen.)'}
+  ],
+  hard:[
+    {q:'Welche Aussage über Persönlichkeitsmerkmale ist richtig?', o:['Sie sind relativ konstant, aber auch veränderbar','Sie sind konstant und nicht veränderbar','Sie sind relativ konstant und situationsabhängig','Sie sind direkt beobachtbar und relativ konstant'], e:'Merkmale sind relativ konstant, aber nicht starr, sondern veränderbar. Sie sind situationsübergreifend und nur indirekt über das Verhalten erschliessbar.'},
+    {q:'Warum gibt es verschiedene Persönlichkeitstheorien?', o:['Weil die Persönlichkeitsstruktur ein gedankliches Konstrukt ist','Weil die Persönlichkeit direkt beobachtbar ist, sich aber ständig verändert','Weil jede Theorie eine andere Altersgruppe untersucht','Weil Persönlichkeit nur mit Fragebögen messbar ist'], e:'Die Struktur lässt sich nur indirekt über das Verhalten erschliessen. Darum sind verschiedene Grundannahmen und Theorien möglich.'},
+    {q:'Ein Mann mit dem Selbstkonzept «Frauen finden mich nicht attraktiv» hält ein Kompliment für Mitleid. Was passiert hier?', o:['Verzerrung','Verleugnung','Projektion','Integration ins Selbstkonzept'], e:'Die Bedeutung der Erfahrung wird umgedeutet, bis sie wieder zum SK passt: Verzerrung. Bei Verleugnung würde er das Kompliment ignorieren.'},
+    {q:'Was folgt nach Rogers aus bedingungsloser positiver Beachtung?', o:['Hohe Selbstachtung und ein flexibles Selbstkonzept','Hohe Selbstachtung und ein starres Selbstkonzept','Geringe Selbstachtung und ein flexibles Selbstkonzept','Ein starkes Ich und ein schwaches Über-Ich'], e:'Wertschätzung führt zu hoher Selbstachtung und einem flexiblen SK. Neue Erfahrungen können integriert werden.'},
+    {q:'Wie entsteht nach Rogers eine psychische Fehlentwicklung?', o:['Ein Ereignis trifft auf ein starres SK und eine bestehende Inkongruenz','Ein Ereignis trifft auf ein flexibles SK und eine bestehende Inkongruenz','Ein Ereignis trifft auf ein starres SK und eine bestehende Kongruenz','Das Es setzt sich dauerhaft gegen das Über-Ich durch'], e:'Starres SK und eine bestehende Inkongruenz, die nicht aufgelöst werden kann, führen zu einem inneren Konflikt mit Symptomen.'},
+    {q:'Was ist der organismische Bewertungsprozess?', o:['Erfahrungen werden danach bewertet, ob sie die Aktualisierung fördern','Das Über-Ich bewertet die Wünsche des Es','Erfahrungen werden danach bewertet, ob Eltern und andere Bezugspersonen sie gutheissen oder ablehnen','Der Körper meldet Bedürfnisse ans Ich'], e:'Jeder Organismus bewertet Erfahrungen danach, ob sie seine Aktualisierung fördern oder einschränken.'},
+    {q:'Welche Instanz gibt dem Ich die Anweisung, ob Wünsche zugelassen werden?', o:['Das Über-Ich','Das Es','Die Realität','Das Vorbewusste'], e:'Das Über-Ich bewertet die Wünsche des Es und gibt dem Ich die Anweisung, ob diese zugelassen werden.'},
+    {q:'Neurotische Angst ist nach Freud die Angst vor ...', o:['den Ansprüchen des Es','den Forderungen des Über-Ichs','den Forderungen der Aussenwelt','einer bestehenden Inkongruenz'], e:'Neurotische Angst = vor dem Es. Gewissensangst = vor dem Über-Ich. Realangst = vor der Realität. Inkongruenz ist ein Begriff von Rogers.'},
+    {q:'Welche Teile von Freuds Theorie gelten heute nur noch begrenzt?', o:['Die Triebelehre und die psychosexuelle Entwicklung','Das Unbewusste und die Kindheitserfahrungen','Das Unbewusste und die Triebelehre','Die Kindheitserfahrungen und die psychosexuelle Entwicklung'], e:'Die Forschung bestätigt das Unbewusste und die Kindheitserfahrungen. Triebelehre und psychosexuelle Entwicklung haben keine oder nur begrenzte Gültigkeit.'},
+    {q:'Was bedeutet Regression?', o:['Zurückfallen auf eine früher vorherrschende Verhaltensweise','Verhaftetbleiben in einer bestimmten Phase','Verschieben eines Triebs auf ein Ersatzobjekt','Umkehren eines Wunsches ins Gegenteil'], e:'Regression = Zurückfallen. Verhaftetbleiben wäre Fixierung.'},
+    {q:'Wie beschreibt Kosinski das Smartphone?', o:['Als gewaltigen psychologischen Fragebogen','Als Menschensuchmaschine, die wir selbst bedienen','Als Gerät, das nur bewusst geteilte Daten verrät','Als Schutz vor Datenmissbrauch'], e:'Das Smartphone ist ein psychologischer Fragebogen, den wir bewusst und unbewusst ausfüllen. Die Menschensuchmaschine ist Kosinskis Methode, gezielt Profile zu suchen.'},
+    {q:'Warum gilt Freuds Theorie als «dritter grosser Schock» der Menschheit?', o:['Der Mensch wird nicht ausschliesslich von der Vernunft geleitet','Der Mensch stammt vom Affen ab','Die Erde steht nicht im Zentrum des Universums','Der Mensch kann sein Unbewusstes vollständig kontrollieren'], e:'Nach den ersten zwei Schocks (Erde nicht im Zentrum, Abstammung vom Affen) zeigte Freud: Der Mensch wird nicht nur von der Vernunft geleitet.'}
+  ]
+};
+['easy','medium','hard'].forEach(l => QUIZ[l].forEach(q => { q.lvl = l; }));
+const LV = {easy:'Leicht', medium:'Mittel', hard:'Schwer', mix:'Gemischt'};
+
+/* ================= Content: Exam matching ================= */
+const EXAM_MATCH = [
+  {q:'Ordne jeder Instanz ihr Prinzip zu.', pairs:[['Es','Lustprinzip'],['Ich','Realitätsprinzip'],['Über-Ich','Moralitätsprinzip']]},
+  {q:'Ordne jeder Angstart zu, wovor man Angst hat.', pairs:[['Neurotische Angst','vor den Ansprüchen des Es'],['Gewissensangst','vor den Forderungen des Über-Ichs'],['Realangst','vor der Realität']]},
+  {q:'Ordne die Typen nach Eysenck richtig zu.', pairs:[['Sanguinisch','stabil und extravertiert'],['Cholerisch','instabil und extravertiert'],['Phlegmatisch','stabil und introvertiert'],['Melancholisch','instabil und introvertiert']]},
+  {q:'Ordne die Begriffe von Rogers ihrer Bedeutung zu.', pairs:[['Kongruenz','Erleben und Selbstkonzept stimmen überein'],['Inkongruenz','Erleben und Selbstkonzept stimmen nicht überein'],['Verleugnung','bedrohliche Erfahrung wird ignoriert'],['Verzerrung','Erfahrung wird umgedeutet, bis sie passt']]},
+  {q:'Ordne die Big-Five-Faktoren passenden Eigenschaften zu.', pairs:[['Offenheit','neugierig, fantasievoll'],['Gewissenhaftigkeit','sorgfältig, pflichtbewusst'],['Extraversion','gesellig, heiter'],['Verträglichkeit','mitfühlend, kooperativ']]}
+];
+
+/* ================= Content: Glossar ================= */
+const CATS = {grund:['Grundbegriffe','blue'], big5:['Big Five','green'], medien:['Medien und Daten','red'], rogers:['Rogers','purple'], freud:['Freud','amber']};
+const GLOSSAR = [
+  {t:'Persönlichkeit', c:'grund', d:'Die einzigartige Struktur relativ stabiler Merkmale eines Menschen. Nur indirekt über das Verhalten erschliessbar.'},
+  {t:'Charakter', c:'grund', d:'Individuelle Erscheinung und Wesensart eines Menschen aus Erbanlagen und Umwelterfahrungen. Im Alltag stark wertend.'},
+  {t:'Persönlichkeitsmerkmal (Wesenszug)', c:'grund', d:'Relativ konstantes, aber veränderbares Merkmal, z. B. Intelligenz, Interessen, Einstellungen.'},
+  {t:'Persönlichkeitsstruktur', c:'grund', d:'Die Art, wie die Merkmale zueinander stehen. Sie macht die Einzigartigkeit eines Menschen aus.'},
+  {t:'Gedankliches Konstrukt', c:'grund', d:'Etwas, das man nicht direkt beobachten, sondern nur erschliessen kann, wie die Persönlichkeitsstruktur.'},
+  {t:'Situationsübergreifend', c:'grund', d:'Ein Merkmal zeigt sich nicht nur in einer, sondern in verschiedenen Situationen.'},
+  {t:'Zeitstabil', c:'grund', d:'Ein Merkmal bleibt über längere Zeit ähnlich.'},
+  {t:'Faktorenanalyse', c:'big5', d:'Mathematisch-statistisches Verfahren, das viele Eigenschaften zu wenigen Faktoren zusammenfasst.'},
+  {t:'Faktor', c:'big5', d:'Zentrale Eigenschaftsdimension, die aus vielen Einzeleigenschaften gebildet wird.'},
+  {t:'Dimension', c:'big5', d:'Die unterschiedliche Ausprägung eines Wesenszugs, von schwach bis stark.'},
+  {t:'Introversion / Extraversion', c:'big5', d:'Dimension bei Eysenck: eher nach innen gerichtet (still, reserviert) oder nach aussen (gesellig, aktiv).'},
+  {t:'Emotionale Stabilität / Instabilität', c:'big5', d:'Dimension bei Eysenck: eher ausgeglichen und ruhig oder eher launisch und leicht erregbar.'},
+  {t:'Melancholisch, cholerisch, phlegmatisch, sanguinisch', c:'big5', d:'Die vier Typen im Persönlichkeitszirkel von Eysenck, gebildet aus seinen zwei Dimensionen.'},
+  {t:'Big Five / OCEAN', c:'big5', d:'Fünf-Faktoren-Modell: Offenheit, Gewissenhaftigkeit, Extraversion, Verträglichkeit, Neurotizismus.'},
+  {t:'Offenheit für Erfahrungen', c:'big5', d:'Faktor der Big Five: neugierig, wissbegierig, fantasievoll, unternehmungslustig.'},
+  {t:'Gewissenhaftigkeit', c:'big5', d:'Faktor der Big Five (Conscientiousness): sorgfältig, zuverlässig, ordentlich, pflichtbewusst.'},
+  {t:'Extraversion', c:'big5', d:'Faktor der Big Five: aktiv, freundlich, offen, gesellig, heiter.'},
+  {t:'Verträglichkeit', c:'big5', d:'Faktor der Big Five (Agreeableness): mitfühlend, verständnisvoll, kooperativ, entgegenkommend.'},
+  {t:'Neurotizismus', c:'big5', d:'Faktor der Big Five. Tiefe Ausprägung: ausgeglichen, stressresistent. Hohe Ausprägung: emotional labil, ängstlich (Ergänzung).'},
+  {t:'Big Data', c:'medien', d:'Sehr grosse Datenmengen, z. B. über das Verhalten von Millionen Internetnutzern.'},
+  {t:'Menschensuchmaschine', c:'medien', d:'Kosinskis Methode: aus Daten Profile erstellen und gezielt Menschen mit einem bestimmten Profil suchen.'},
+  {t:'Cambridge Analytica', c:'medien', d:'Datenanalyse-Firma, die Daten von 50 Mio. Facebook-Nutzern für personalisierte Wahlwerbung nutzte.'},
+  {t:'Personalisierte Werbung', c:'medien', d:'Werbung, die auf die Persönlichkeit und das Verhalten einer bestimmten Person zugeschnitten ist.'},
+  {t:'Algorithmus', c:'medien', d:'Genaue Beschreibung von Abläufen. Bestimmt auf Social Media, welche Beiträge man sieht.'},
+  {t:'Whistleblowerin', c:'medien', d:'Person, die geheime Missstände öffentlich macht, z. B. Frances Haugen bei Meta.'},
+  {t:'Cyberpädokriminalität', c:'medien', d:'Sexuelle Straftaten gegen Kinder über das Internet.'},
+  {t:'Personenzentrierte Theorie', c:'rogers', d:'Persönlichkeitstheorie von Carl Rogers, entstanden aus seiner therapeutischen Arbeit.'},
+  {t:'Tendenz zur Aktualisierung', c:'rogers', d:'Angeborenes Bestreben, die eigenen Möglichkeiten zu erhalten, zu entfalten und zu verwirklichen.'},
+  {t:'Organismischer Bewertungsprozess', c:'rogers', d:'Erfahrungen werden danach bewertet, ob sie die Aktualisierung fördern oder einschränken.'},
+  {t:'Selbstkonzept', c:'rogers', d:'Alle Wahrnehmungen, Meinungen und Bewertungen über sich selbst und die eigene Umwelt.'},
+  {t:'Real-Selbst', c:'rogers', d:'Das tatsächliche Bild, das man von sich hat.'},
+  {t:'Ideal-Selbst', c:'rogers', d:'Wie man selbst oder andere einen gerne haben möchten.'},
+  {t:'Selbstachtung', c:'rogers', d:'Wie sehr man sich selbst wertschätzt. Hoch durch Wertschätzung, gering durch Geringschätzung.'},
+  {t:'Flexibles Selbstkonzept', c:'rogers', d:'Kann neue Erfahrungen aufnehmen und sich anpassen. Führt zu gesunder Entwicklung.'},
+  {t:'Starres Selbstkonzept', c:'rogers', d:'Kann neue Erfahrungen nicht integrieren und wehrt sie ab.'},
+  {t:'Bedingungslose Wertschätzung', c:'rogers', d:'Ein Mensch wird angenommen, ohne dafür Bedingungen erfüllen zu müssen.'},
+  {t:'Kongruenz', c:'rogers', d:'Organismisches Erleben und Selbstkonzept stimmen überein.'},
+  {t:'Inkongruenz', c:'rogers', d:'Organismisches Erleben und Selbstkonzept stimmen nicht überein. Ausgangspunkt für Fehlentwicklungen.'},
+  {t:'Verleugnung', c:'rogers', d:'Eine bedrohliche Erfahrung wird ignoriert und vom Bewusstsein ausgeschlossen.'},
+  {t:'Verzerrung', c:'rogers', d:'Die Bedeutung einer Erfahrung wird verändert, bis sie zum Selbstkonzept passt.'},
+  {t:'Echtheit', c:'rogers', d:'Förderliche Haltung: Die erziehende Person zeigt sich so, wie sie wirklich ist.'},
+  {t:'Psychoanalyse', c:'freud', d:'Von Sigmund Freud begründete Theorie und Therapieform, die das Unbewusste ins Zentrum stellt.'},
+  {t:'Unbewusst', c:'freud', d:'Alles, was dem Bewusstsein nicht oder nicht mehr zugänglich ist.'},
+  {t:'Vorbewusst', c:'freud', d:'Bewusstseinsfähige Vorgänge, nicht spontan da, aber wieder voll zugänglich.'},
+  {t:'Determiniert', c:'freud', d:'Vorbestimmt: Jedes Verhalten ist seelisch bedingt und durch die Lebensgeschichte erklärbar.'},
+  {t:'Trieb', c:'freud', d:'Innere Kraft, die menschliches Verhalten erzeugt und steuert. Meist nicht bewusst.'},
+  {t:'Es', c:'freud', d:'Instanz mit den Trieben, Wünschen und Bedürfnissen. Folgt dem Lustprinzip.'},
+  {t:'Ich', c:'freud', d:'Instanz, die zwischen Es, Über-Ich und Realität vermittelt. Folgt dem Realitätsprinzip.'},
+  {t:'Über-Ich', c:'freud', d:'Instanz mit Normen, Werten, Moral und Gewissen. Folgt dem Moralitätsprinzip.'},
+  {t:'Ich-Stärke', c:'freud', d:'Das Ich bringt die Anforderungen in Einklang. Es herrscht Gleichgewicht.'},
+  {t:'Ich-Schwäche', c:'freud', d:'Das Ich setzt sich nicht durch. Es, Über-Ich oder Realität siegen über das Ich.'},
+  {t:'Neurotische Angst', c:'freud', d:'Angst des Ichs vor den Ansprüchen des Es.'},
+  {t:'Gewissensangst', c:'freud', d:'Angst des Ichs vor den Forderungen des Über-Ichs.'},
+  {t:'Realangst', c:'freud', d:'Angst des Ichs vor der Realität.'},
+  {t:'Abwehrmechanismus', c:'freud', d:'Unbewusste Schutzmassnahme des Ichs gegen bedrohliche, angstauslösende Erlebnisse.'},
+  {t:'Verdrängung', c:'freud', d:'Bedrohliche Erlebnisse werden ins Unbewusste abgeschoben. Im Zentrum der Abwehrmechanismen.'},
+  {t:'Projektion', c:'freud', d:'Eigene unerwünschte Wünsche werden anderen zugeschrieben (Ergänzung).'},
+  {t:'Reaktionsbildung', c:'freud', d:'Ein verbotener Wunsch wird ins Gegenteil verkehrt (Ergänzung).'},
+  {t:'Verschiebung', c:'freud', d:'Ein Trieb oder Gefühl richtet sich auf ein Ersatzobjekt (Ergänzung).'},
+  {t:'Triebfrustration', c:'freud', d:'Unzureichende Befriedigung der Triebwünsche, z. B. durch autoritäre oder vernachlässigende Erziehung.'},
+  {t:'Fixierung', c:'freud', d:'Verhaftetbleiben an Erlebens- und Verhaltensweisen einer bestimmten Phase.'},
+  {t:'Regression', c:'freud', d:'Zurückfallen auf eine früher vorherrschende Erlebens- oder Verhaltensweise.'}
+];
+
+/* ================= Navigation & Routing ================= */
+const NAV = [
+  {g:'Modi', items:[['home','Start','home'],['crash','Crash Course','zap'],['standard','Standard','list'],['full','Vollständig','book']]},
+  {g:'Übungen', items:[['flash','Karteikarten','cards'],['match','Zuordnung','link'],['fitb','Lückentext','edit'],['quiz','Quiz','help'],['exam','Prüfungssimulation','clock']]},
+  {g:'Referenz', items:[['glossar','Glossar','search'],['vergleich','Theorievergleich','table']]}
+];
+const TITLES = {};
+NAV.forEach(g => g.items.forEach(i => { TITLES[i[0]] = i[1]; }));
+const RENDER = {
+  home: renderHome, crash: renderCrash,
+  standard: p => renderSummary(p, 'standard'), full: p => renderSummary(p, 'full'),
+  flash: renderFlash, match: renderMatch, fitb: renderFitb, quiz: renderQuiz, exam: renderExam,
+  glossar: renderGlossar, vergleich: renderCompare
+};
+let route = 'home';
+let cleanup = null;
+let crashNav = null;
+
+function buildNav(){
+  $('#nav').innerHTML = NAV.map(g => `<div class="nav-group"><div class="nav-group-title">${g.g}</div>${g.items.map(([id, l, ic]) => `<a class="nav-item" href="#${id}" data-r="${id}" title="${l}">${icon(ic)}<span class="nav-label">${l}</span></a>`).join('')}</div>`).join('');
+}
+
+function go(){
+  if (cleanup) { cleanup(); cleanup = null; }
+  const r = (location.hash || '#home').slice(1);
+  route = RENDER[r] ? r : 'home';
+  $$('.nav-item').forEach(a => a.classList.toggle('active', a.dataset.r === route));
+  $('#crumb').innerHTML = route === 'home'
+    ? '<span>Persönlichkeitspsychologie</span><span class="sep">/</span><b>Start</b>'
+    : `<a href="#home">Start</a><span class="sep">/</span><b>${TITLES[route]}</b>`;
+  const old = $('#page');
+  const page = old.cloneNode(false);
+  page.className = 'page' + (route === 'home' ? ' wide' : '');
+  old.replaceWith(page);
+  RENDER[route](page);
+  closeNav();
+  window.scrollTo(0, 0);
+}
+
+/* ================= Home ================= */
+function renderHome(p){
+  const nQ = QUIZ.easy.length + QUIZ.medium.length + QUIZ.hard.length;
+  const modes = [
+    ['crash','zap','Crash Course','Die wichtigsten Punkte in 6 Karten. Ziel: genügend (4.0).'],
+    ['standard','list','Standard','Alle Lernziele mit mittlerer Tiefe und kleinen Übungen.'],
+    ['full','book','Vollständig','Der ganze Stoff mit Beispielen und Übungen. Ziel: Note 6.'],
+    ['quiz','help','Quiz','Drei Schwierigkeitsstufen mit Erklärungen und Verlauf.'],
+    ['exam','clock','Prüfungssimulation','15 gemischte Fragen in 15 Minuten, Korrektur erst am Ende.']
+  ];
+  const quick = [['flash','cards','Karteikarten'],['match','link','Zuordnung'],['fitb','edit','Lückentext'],['glossar','search','Glossar'],['vergleich','table','Theorievergleich']];
+  const floats = ['brain','layers','sprout','phone','user','shield'];
+  p.innerHTML = `
+    <section class="hero">
+      <div class="hero-bg"></div>
+      ${floats.map((f, i) => `<span class="float f${i}">${icon(f)}</span>`).join('')}
+      <h1 class="wordmark">Persön&shy;lichkeit</h1>
+      <p class="hero-sub">Lern-App zur Prüfung BPPS vom 7.12.: Einführung, Big Five, Rogers und Freud.</p>
+      <div class="hero-btns">
+        <a class="btn primary" href="#crash">${icon('zap')}Crash Course starten</a>
+        <a class="btn secondary" href="#full">${icon('book')}Zusammenfassung lesen</a>
+      </div>
+    </section>
+    <div class="stats">${[[nQ,'Quizfragen'],[FLASH.length,'Karteikarten'],[GLOSSAR.length,'Fachbegriffe'],[3,'Schwierigkeitsstufen']].map(([n, l]) => `<div class="stat"><div class="num">${n}</div><div class="lbl">${l}</div></div>`).join('')}</div>
+    <h2 class="sec-title">Lernmodus wählen</h2>
+    <div class="modes">${modes.map(([r, ic, t, d]) => `<a class="mode-card" href="#${r}"><div class="mc-top"><span class="badge">${icon(ic)}</span></div><div class="mc-body"><h3>${t}</h3><p>${d}</p></div></a>`).join('')}</div>
+    <h2 class="sec-title">Direkt üben</h2>
+    <div class="quick">${quick.map(([r, ic, t]) => `<a class="qrow" href="#${r}"><span class="tile">${icon(ic)}</span><span>${t}</span>${icon('chevR')}</a>`).join('')}</div>`;
+}
+
+/* ================= Crash Course ================= */
+let crashIdx = 0;
+function renderCrash(p){
+  const n = CRASH.length;
+  const draw = () => {
+    if (crashIdx >= n) {
+      p.innerHTML = `<h1 class="title">Crash Course</h1><p class="lead">Alle Karten durchgearbeitet.</p>
+        <div class="card done-card"><span class="badge big">${icon('check')}</span><h2>Geschafft!</h2><p class="muted">Du kennst jetzt die ${n} wichtigsten Themen. Teste dein Wissen im Quiz.</p>
+        <div class="row-btns"><button class="btn secondary" id="cRe">${icon('refresh')}Nochmals</button><a class="btn primary" href="#quiz">${icon('help')}Zum Quiz</a></div></div>
+        <div class="crash-nav"><button class="iconbtn" id="cPrev" aria-label="Zurück">${icon('arrowL')}</button><div class="dots">${CRASH.map(() => '<span class="past"></span>').join('')}</div><span></span></div>`;
+      $('#cRe').onclick = () => { crashIdx = 0; draw(); };
+      $('#cPrev').onclick = () => { crashIdx = n - 1; draw(); };
+      confetti();
+      return;
+    }
+    const c = CRASH[crashIdx];
+    p.innerHTML = `<h1 class="title">Crash Course</h1><p class="lead">Nur das Wichtigste. Blättern mit den Pfeilen oder den Tasten ← →.</p>
+      <article class="crash-card">
+        <div class="cc-head"><span class="tile lg">${icon(c.icon)}</span><div><div class="cc-label">${c.label} · Karte ${crashIdx + 1} von ${n}</div><h2>${c.title}</h2></div></div>
+        <ul class="cc-list">${c.points.map(x => `<li>${icon('check')}<span>${x}</span></li>`).join('')}</ul>
+      </article>
+      <div class="crash-nav">
+        <button class="iconbtn" id="cPrev" aria-label="Vorherige Karte" ${crashIdx === 0 ? 'disabled' : ''}>${icon('arrowL')}</button>
+        <div class="dots">${CRASH.map((_, i) => `<span class="${i === crashIdx ? 'cur' : (i < crashIdx ? 'past' : '')}"></span>`).join('')}</div>
+        <button class="iconbtn" id="cNext" aria-label="Nächste Karte">${icon('arrowR')}</button>
+      </div>`;
+    $('#cPrev').onclick = () => { if (crashIdx > 0) { crashIdx--; draw(); } };
+    $('#cNext').onclick = () => { crashIdx++; draw(); };
+  };
+  crashNav = d => {
+    if (d < 0 && crashIdx > 0) { crashIdx--; draw(); }
+    else if (d > 0 && crashIdx < n) { crashIdx++; draw(); }
+  };
+  cleanup = () => { crashNav = null; };
+  draw();
+}
+
+/* ================= Summaries ================= */
+function renderSummary(p, mode){
+  const data = mode === 'full' ? FULL : STD;
+  const key = 'pp_done_' + mode;
+  const done = new Set(store.get(key, []).filter(id => data.some(t => t.id === id)));
+  const title = mode === 'full' ? 'Vollständige Zusammenfassung' : 'Standard-Zusammenfassung';
+  const lead = mode === 'full'
+    ? 'Der ganze Prüfungsstoff mit Beispielen und Übungen. Ziel: Note 6.'
+    : 'Alle Lernziele mit mittlerer Tiefe. Für eine solide Note.';
+  let lastCat = '';
+  const cards = data.map(t => {
+    const head = t.cat !== lastCat ? `<h2 class="cat-title">${t.cat}</h2>` : '';
+    lastCat = t.cat;
+    return head + `<div class="topic${done.has(t.id) ? ' done' : ''}" data-id="${t.id}">
+      <div class="topic-head" role="button" tabindex="0" aria-expanded="false">
+        <span class="tile">${icon(t.icon)}</span>
+        <span><h3>${t.title}</h3><small>${t.sub}</small></span>
+        <button class="chk${done.has(t.id) ? ' on' : ''}" aria-label="Als erledigt markieren" title="Als erledigt markieren">${icon('check')}</button>
+        ${icon('chevD', 'chev')}
+      </div>
+      <div class="topic-body">${t.html}</div>
+    </div>`;
+  }).join('');
+  p.innerHTML = `<h1 class="title">${title}</h1><p class="lead">${lead}</p>
+    <div class="prog-row"><div class="prog" id="sp"><i></i></div><span id="spt"></span></div>
+    <div class="row-btns tight"><button class="btn secondary sm" id="openAll">${icon('chevD')}Alle öffnen</button><button class="btn secondary sm" id="closeAll">Alle schliessen</button></div>
+    ${cards}`;
+  let wasFull = done.size === data.length;
+  const update = () => {
+    const n = done.size, tot = data.length;
+    const bar = $('#sp');
+    bar.firstElementChild.style.width = (n / tot * 100) + '%';
+    bar.classList.toggle('full', n === tot);
+    $('#spt').textContent = `${n} von ${tot} erledigt`;
+    if (n === tot && !wasFull) confetti();
+    wasFull = n === tot;
+  };
+  const toggle = el => {
+    const open = el.classList.toggle('open');
+    $('.topic-head', el).setAttribute('aria-expanded', open);
+  };
+  p.addEventListener('click', e => {
+    const chk = e.target.closest('.chk');
+    if (chk) {
+      e.stopPropagation();
+      const t = chk.closest('.topic'), id = t.dataset.id;
+      if (done.has(id)) done.delete(id); else done.add(id);
+      chk.classList.toggle('on', done.has(id));
+      t.classList.toggle('done', done.has(id));
+      store.set(key, Array.from(done));
+      update();
+      return;
+    }
+    const head = e.target.closest('.topic-head');
+    if (head) toggle(head.parentElement);
+  });
+  p.addEventListener('keydown', e => {
+    const head = e.target.closest && e.target.closest('.topic-head');
+    if (head && e.target === head && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(head.parentElement); }
+  });
+  $('#openAll').onclick = () => $$('.topic', p).forEach(t => { t.classList.add('open'); $('.topic-head', t).setAttribute('aria-expanded', true); });
+  $('#closeAll').onclick = () => $$('.topic', p).forEach(t => { t.classList.remove('open'); $('.topic-head', t).setAttribute('aria-expanded', false); });
+  update();
+}
+
+/* ================= Flashcards ================= */
+function renderFlash(p){
+  const total = FLASH.length;
+  let queue = shuffle(FLASH.map((_, i) => i)), known = 0, flipped = false;
+  const draw = () => {
+    if (!queue.length) {
+      p.innerHTML = `<h1 class="title">Karteikarten</h1><p class="lead">Alle Karten gewusst.</p>
+        <div class="card done-card"><span class="badge big">${icon('check')}</span><h2>Stark!</h2><p class="muted">Du hast alle ${total} Karten mit «Weiss ich» markiert.</p>
+        <div class="row-btns"><button class="btn secondary" id="fRe">${icon('refresh')}Nochmals üben</button><a class="btn primary" href="#quiz">${icon('help')}Zum Quiz</a></div></div>`;
+      $('#fRe').onclick = () => { queue = shuffle(FLASH.map((_, i) => i)); known = 0; flipped = false; draw(); };
+      confetti();
+      return;
+    }
+    const c = FLASH[queue[0]];
+    p.innerHTML = `<h1 class="title">Karteikarten</h1><p class="lead">Karte antippen zum Umdrehen. «Nochmals» legt sie nach hinten.</p>
+      <div class="prog-row"><div class="prog${known === total ? ' full' : ''}"><i style="width:${known / total * 100}%"></i></div><span>${known} von ${total} gewusst</span></div>
+      <div class="fc-wrap"><div class="fc${flipped ? ' flipped' : ''}" id="fc" tabindex="0" role="button" aria-label="Karte umdrehen">
+        <div class="fc-face"><span class="fc-label">${c.cat} · noch ${queue.length} ${queue.length === 1 ? 'Karte' : 'Karten'}</span><div class="fc-q">${c.q}</div><span class="fc-hint">${icon('refresh')}Antippen zum Umdrehen</span></div>
+        <div class="fc-face fc-back"><span class="fc-label">${c.cat}</span><div class="fc-q sm">${c.q}</div><div class="fc-a">${c.a}</div></div>
+      </div></div>
+      <div class="fc-btns"><button class="btn secondary" id="fAgain">${icon('refresh')}Nochmals</button><button class="btn primary" id="fKnow">${icon('check')}Weiss ich</button></div>
+      <div class="row-btns center"><button class="btn secondary sm" id="fShuf">${icon('shuffle')}Mischen</button><button class="btn secondary sm" id="fReset">Von vorne</button></div>`;
+    const fc = $('#fc');
+    const flip = () => { flipped = !flipped; fc.classList.toggle('flipped', flipped); };
+    fc.onclick = flip;
+    fc.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+    $('#fKnow').onclick = () => { queue.shift(); known++; flipped = false; draw(); };
+    $('#fAgain').onclick = () => { queue.push(queue.shift()); flipped = false; draw(); };
+    $('#fShuf').onclick = () => { queue = shuffle(queue); flipped = false; draw(); };
+    $('#fReset').onclick = () => { queue = shuffle(FLASH.map((_, i) => i)); known = 0; flipped = false; draw(); };
+  };
+  draw();
+}
+
+/* ================= Matching ================= */
+function renderMatch(p){
+  const pairs = MATCH.map((m, i) => ({l:m.l, r:m.r, id:i}));
+  let poolOrder = shuffle(pairs.map(x => x.id));
+  let zoneOrder = shuffle(pairs.map(x => x.id));
+  let place = {};
+  let sel = null, checked = false, result = '';
+  const chip = (id, inZone) => `<span class="mchip${sel === id ? ' sel' : ''}" draggable="true" data-id="${id}">${pairs[id].l}${inZone ? `<button class="rm" data-rm="${id}" aria-label="Entfernen">${icon('x')}</button>` : ''}</span>`;
+  const placeAt = (zone, id) => {
+    Object.keys(place).forEach(k => { if (place[k] === id) delete place[k]; });
+    if (zone !== 'pool') place[zone] = id;
+    sel = null; checked = false; result = '';
+    draw();
+  };
+  const draw = () => {
+    const placed = new Set(Object.values(place));
+    const pool = poolOrder.filter(id => !placed.has(id));
+    p.innerHTML = `<h1 class="title">Zuordnung</h1><p class="lead">Ziehe jeden Begriff zur passenden Beschreibung. Auf dem Handy: Begriff antippen, dann Feld antippen.</p>
+      <div class="match-pool" data-zone="pool">${pool.map(id => chip(id, false)).join('') || '<span class="muted small">Alle Begriffe sind verteilt.</span>'}</div>
+      <div class="mrows">${zoneOrder.map(zid => {
+        const pid = place[zid];
+        const st = checked ? (pid === zid ? ' ok' : ' bad') : '';
+        return `<div class="mrow${st}"><span>${pairs[zid].r}</span><div class="zone" data-zone="${zid}">${pid !== undefined ? chip(pid, true) : '<span class="ph">hier ablegen</span>'}</div></div>`;
+      }).join('')}</div>
+      <div class="row-btns"><button class="btn primary" id="mCheck">${icon('check')}Prüfen</button><button class="btn secondary" id="mReset">${icon('refresh')}Zurücksetzen</button></div>
+      <div id="mRes">${result}</div>`;
+    $$('.mchip', p).forEach(c => {
+      c.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', c.dataset.id); e.dataTransfer.effectAllowed = 'move'; c.classList.add('drag'); });
+      c.addEventListener('dragend', () => c.classList.remove('drag'));
+    });
+    $$('[data-zone]', p).forEach(z => {
+      z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('over'); });
+      z.addEventListener('dragleave', () => z.classList.remove('over'));
+      z.addEventListener('drop', e => {
+        e.preventDefault();
+        const id = parseInt(e.dataTransfer.getData('text/plain'), 10);
+        if (!isNaN(id)) placeAt(z.dataset.zone === 'pool' ? 'pool' : parseInt(z.dataset.zone, 10), id);
+      });
+    });
+    $('#mCheck').onclick = () => {
+      const ok = zoneOrder.filter(z => place[z] === z).length;
+      checked = true;
+      result = ok === pairs.length
+        ? box('green', 'Alles richtig!', `<p>${ok} von ${pairs.length} Paaren stimmen.</p>`)
+        : box('red', `${ok} von ${pairs.length} richtig`, '<p>Rot markierte Felder stimmen nicht oder sind leer. Verschiebe die Begriffe und prüfe nochmals.</p>');
+      draw();
+      if (ok === pairs.length) confetti();
+    };
+    $('#mReset').onclick = () => { place = {}; sel = null; checked = false; result = ''; poolOrder = shuffle(poolOrder); zoneOrder = shuffle(zoneOrder); draw(); };
+  };
+  p.addEventListener('click', e => {
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { placeAt('pool', parseInt(rm.dataset.rm, 10)); return; }
+    const zone = e.target.closest('[data-zone]');
+    const ch = e.target.closest('.mchip');
+    if (ch && (sel === null || !zone || zone.dataset.zone === 'pool')) {
+      const id = parseInt(ch.dataset.id, 10);
+      sel = sel === id ? null : id;
+      draw();
+      return;
+    }
+    if (zone && sel !== null) placeAt(zone.dataset.zone === 'pool' ? 'pool' : parseInt(zone.dataset.zone, 10), sel);
+  });
+  draw();
+}
+
+/* ================= Fill in the blank ================= */
+function renderFitb(p){
+  const items = shuffle(FITB);
+  p.innerHTML = `<h1 class="title">Lückentext</h1><p class="lead">Fülle die Lücken aus. Gross- und Kleinschreibung spielt keine Rolle.</p>
+    <div class="card">${items.map((it, i) => {
+      const parts = it.t.split('___');
+      return `<p class="fitb-s"><span class="n">${i + 1}</span><span>${parts[0]}<input class="gap" data-i="${i}" aria-label="Lücke ${i + 1}" autocomplete="off" spellcheck="false">${parts[1]}<span class="sol" hidden>${it.a[0]}</span></span></p>`;
+    }).join('')}</div>
+    <div class="row-btns"><button class="btn primary" id="fCheck">${icon('check')}Prüfen</button><button class="btn secondary" id="fShow">${icon('eye')}Lösungen zeigen</button><button class="btn secondary" id="fRes">${icon('refresh')}Zurücksetzen</button></div>
+    <div id="fOut"></div>`;
+  const inputs = $$('input.gap', p);
+  inputs.forEach(inp => {
+    inp.addEventListener('input', () => inp.classList.remove('ok', 'bad'));
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') $('#fCheck').click(); });
+  });
+  $('#fCheck').onclick = () => {
+    let ok = 0;
+    inputs.forEach(inp => {
+      const right = isRight(inp.value, items[+inp.dataset.i].a);
+      if (right) ok++;
+      inp.classList.toggle('ok', right);
+      inp.classList.toggle('bad', !right);
+    });
+    $('#fOut').innerHTML = ok === items.length
+      ? box('green', 'Perfekt!', `<p>Alle ${ok} Lücken sind richtig.</p>`)
+      : box('amber', `${ok} von ${items.length} richtig`, '<p>Korrigiere die roten Lücken oder lass dir die Lösungen zeigen.</p>');
+    if (ok === items.length) confetti();
+  };
+  $('#fShow').onclick = () => $$('.sol', p).forEach(s => { s.hidden = false; });
+  $('#fRes').onclick = () => {
+    inputs.forEach(inp => { inp.value = ''; inp.classList.remove('ok', 'bad'); });
+    $$('.sol', p).forEach(s => { s.hidden = true; });
+    $('#fOut').innerHTML = '';
+  };
+}
+
+/* ================= Quiz ================= */
+function renderQuiz(p){
+  let level = store.get('pp_quiz_level', 'easy');
+  let qs = [], i = 0, score = 0, answered = false;
+  const hist = () => store.get('pp_quiz_hist', []);
+  const histHtml = () => {
+    const h = hist().slice(0, 6);
+    if (!h.length) return '<p class="muted">Noch keine Versuche. Starte dein erstes Quiz.</p>';
+    return `<div class="hist">${h.map(x => `<div class="hist-row"><span>${x.d}</span><span class="hide-m">${LV[x.lv]}</span><span class="hide-m">${x.s} / ${x.n}</span><span class="g">Note ${fmtGrade(x.g)}</span></div>`).join('')}</div>`;
+  };
+  const drawStart = () => {
+    const info = {easy:'ca. Note 4', medium:'ca. Note 5', hard:'ca. Note 6', mix:'15 aus allen Stufen'};
+    p.innerHTML = `<h1 class="title">Quiz</h1><p class="lead">Wähle eine Schwierigkeit. Nach jeder Antwort siehst du eine Erklärung.</p>
+      <div class="card">
+        <h3>Schwierigkeit</h3>
+        <div class="levels">${Object.keys(LV).map(k => `<button class="lvl${k === level ? ' on' : ''}" data-l="${k}"><b>${LV[k]}</b><small>${info[k]}${k !== 'mix' ? ' · ' + QUIZ[k].length + ' Fragen' : ''}</small></button>`).join('')}</div>
+        <button class="btn primary" id="qStart">${icon('arrowR')}Quiz starten</button>
+      </div>
+      <h2 class="sec-title">Letzte Versuche</h2>${histHtml()}`;
+    $$('.lvl', p).forEach(b => b.onclick = () => { level = b.dataset.l; store.set('pp_quiz_level', level); $$('.lvl', p).forEach(x => x.classList.toggle('on', x === b)); });
+    $('#qStart').onclick = start;
+  };
+  const start = () => {
+    const pool = level === 'mix' ? shuffle([...QUIZ.easy, ...QUIZ.medium, ...QUIZ.hard]).slice(0, 15) : shuffle(QUIZ[level]);
+    qs = pool.map(q => ({q:q.q, e:q.e, lvl:q.lvl, opts:shuffle(q.o.map((t, k) => ({t, ok:k === 0})))}));
+    i = 0; score = 0;
+    drawQ();
+  };
+  const drawQ = () => {
+    const q = qs[i];
+    answered = false;
+    p.innerHTML = `<h1 class="title">Quiz · ${LV[level]}</h1>
+      <div class="prog-row"><div class="prog"><i style="width:${i / qs.length * 100}%"></i></div><span>Frage ${i + 1} von ${qs.length} · ${score} richtig</span></div>
+      <div class="card q-card"><div class="q-meta">${LV[q.lvl]}</div><h2 class="q">${q.q}</h2>
+        <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="let">${'ABCD'[k]}</span><span>${o.t}</span></button>`).join('')}</div>
+        <div id="qFb"></div></div>
+      <div class="row-btns between"><button class="btn secondary sm" id="qQuit">Abbrechen</button><button class="btn primary" id="qNext" hidden>${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}${icon('arrowR')}</button></div>`;
+    $$('.opt', p).forEach(b => b.onclick = () => {
+      if (answered) return;
+      answered = true;
+      const k = +b.dataset.k, ok = q.opts[k].ok;
+      if (ok) score++;
+      $$('.opt', p).forEach((x, j) => { x.disabled = true; if (q.opts[j].ok) x.classList.add('right'); else if (j === k) x.classList.add('wrong'); });
+      $('#qFb').innerHTML = box(ok ? 'green' : 'red', ok ? 'Richtig!' : 'Leider falsch.', `<p>${q.e}</p>`);
+      const nb = $('#qNext'); nb.hidden = false; nb.focus();
+    });
+    $('#qNext').onclick = () => { i++; if (i < qs.length) drawQ(); else drawEnd(); };
+    $('#qQuit').onclick = drawStart;
+  };
+  const drawEnd = () => {
+    const g = grade(score / qs.length);
+    const h = hist(); h.unshift({d:nowStr(), lv:level, s:score, n:qs.length, g}); store.set('pp_quiz_hist', h.slice(0, 10));
+    const msg = g >= 5.5 ? 'Hervorragend!' : g >= 4.5 ? 'Gut gemacht!' : g >= 4 ? 'Genügend. Übe die Fehler nochmals.' : 'Noch nicht genügend. Lies die Zusammenfassung nochmals.';
+    p.innerHTML = `<h1 class="title">Auswertung</h1>
+      <div class="card result"><div class="big-grade">${fmtGrade(g)}</div><div class="sub">geschätzte Note (Skala 1 bis 6)</div><h2>${msg}</h2><p class="muted">${score} von ${qs.length} Fragen richtig · Stufe ${LV[level]}</p>
+        <div class="row-btns center"><button class="btn primary" id="qAgain">${icon('refresh')}Nochmals</button><button class="btn secondary" id="qOther">Andere Stufe</button></div></div>
+      <h2 class="sec-title">Letzte Versuche</h2>${histHtml()}`;
+    $('#qAgain').onclick = start;
+    $('#qOther').onclick = drawStart;
+    if (score === qs.length) confetti();
+  };
+  drawStart();
+}
+
+/* ================= Exam ================= */
+function renderExam(p){
+  const TOTAL_TIME = 15 * 60;
+  let qs = [], ans = [], cur = 0, timeLeft = TOTAL_TIME, timer = null, confirmSubmit = false;
+  cleanup = () => { if (timer) clearInterval(timer); timer = null; };
+  const build = () => {
+    const mc = ['easy','medium','hard'].flatMap(l => shuffle(QUIZ[l]).slice(0, 3)).map(q => ({type:'mc', q:q.q, e:q.e, opts:shuffle(q.o.map((t, k) => ({t, ok:k === 0})))}));
+    const fb = shuffle(FITB).slice(0, 3).map(f => ({type:'fitb', t:f.t, a:f.a, e:f.e}));
+    const mt = shuffle(EXAM_MATCH).slice(0, 3).map(m => ({type:'match', q:m.q, pairs:m.pairs, choices:shuffle(m.pairs.map(x => x[1]))}));
+    qs = shuffle([...mc, ...fb, ...mt]);
+    ans = qs.map(q => q.type === 'match' ? {} : null);
+  };
+  const isAnswered = k => {
+    const q = qs[k], a = ans[k];
+    if (q.type === 'mc') return a !== null;
+    if (q.type === 'fitb') return !!(a && a.trim());
+    return Object.values(a).filter(Boolean).length === q.pairs.length;
+  };
+  const drawIntro = () => {
+    p.innerHTML = `<h1 class="title">Prüfungssimulation</h1><p class="lead">Teste dich wie an der echten Prüfung.</p>
+      <div class="card">
+        ${ul(['<b>15 Fragen</b> aus allen Themen und Stufen','Fragetypen: Multiple Choice, Lückentext, Zuordnung','<b>15 Minuten</b> Zeit, danach wird automatisch abgegeben','<b>Keine Rückmeldung</b> während der Prüfung, die Korrektur kommt am Ende'])}
+        <div class="row-btns"><button class="btn primary" id="eStart">${icon('clock')}Prüfung starten</button></div>
+      </div>`;
+    $('#eStart').onclick = () => {
+      build(); cur = 0; timeLeft = TOTAL_TIME; confirmSubmit = false;
+      draw();
+      timer = setInterval(tick, 1000);
+    };
+  };
+  const tick = () => {
+    timeLeft--;
+    const t = document.getElementById('timer');
+    if (t) { t.textContent = fmtTime(Math.max(0, timeLeft)); t.classList.toggle('low', timeLeft <= 60); }
+    if (timeLeft <= 0) finish(true);
+  };
+  const go = k => { cur = k; confirmSubmit = false; draw(); };
+  const draw = () => {
+    const q = qs[cur];
+    let body = '';
+    if (q.type === 'mc') {
+      body = `<p class="q-type">Multiple Choice</p><h2 class="q">${q.q}</h2><div class="opts">${q.opts.map((o, k) => `<button class="opt${ans[cur] === k ? ' sel' : ''}" data-k="${k}"><span class="let">${'ABCD'[k]}</span><span>${o.t}</span></button>`).join('')}</div>`;
+    } else if (q.type === 'fitb') {
+      const parts = q.t.split('___');
+      body = `<p class="q-type">Lückentext</p><h2 class="q">Ergänze die Lücke.</h2><p class="fitb-s" style="grid-template-columns:1fr"><span>${parts[0]}<span id="gapHost"></span>${parts[1]}</span></p>`;
+    } else {
+      body = `<p class="q-type">Zuordnung</p><h2 class="q">${q.q}</h2><div>${q.pairs.map((pr, j) => `<label class="em-row"><span>${pr[0]}</span><select data-j="${j}"><option value="">Bitte wählen</option>${q.choices.map(c => `<option value="${esc(c)}"${ans[cur][j] === c ? ' selected' : ''}>${c}</option>`).join('')}</select></label>`).join('')}</div>`;
+    }
+    p.innerHTML = `<div class="exam-bar"><span class="timer${timeLeft <= 60 ? ' low' : ''}" id="timer">${fmtTime(timeLeft)}</span><span class="muted">Frage ${cur + 1} von ${qs.length}</span><button class="btn secondary sm" id="eSubmit">${confirmSubmit ? 'Sicher? Nochmals klicken' : 'Abgeben'}</button></div>
+      <div class="qnav">${qs.map((_, k) => `<button data-go="${k}" class="${k === cur ? 'cur' : (isAnswered(k) ? 'ans' : '')}" aria-label="Frage ${k + 1}">${k + 1}</button>`).join('')}</div>
+      <div class="card q-card">${body}</div>
+      <div class="row-btns between"><button class="btn secondary" id="ePrev" ${cur === 0 ? 'disabled' : ''}>${icon('arrowL')}Zurück</button><button class="btn primary" id="eNext">${cur < qs.length - 1 ? 'Weiter' : 'Zur Abgabe'}${icon('arrowR')}</button></div>`;
+
+    if (q.type === 'mc') {
+      $$('.opt', p).forEach(b => b.addEventListener('click', () => {
+        ans[cur] = +b.dataset.k;
+        $$('.opt', p).forEach(x => x.classList.toggle('sel', x === b));
+      }));
+    } else if (q.type === 'fitb') {
+      const host = document.getElementById('gapHost');
+      if (host) {
+        const inp = document.createElement('input');
+        inp.className = 'gap';
+        inp.setAttribute('autocomplete', 'off');
+        inp.setAttribute('spellcheck', 'false');
+        inp.setAttribute('aria-label', 'Lücke');
+        inp.value = ans[cur] || '';
+        inp.addEventListener('input', () => { ans[cur] = inp.value; });
+        host.appendChild(inp);
+        inp.focus();
+      }
+    } else {
+      $$('select', p).forEach(s => s.addEventListener('change', () => { ans[cur][s.dataset.j] = s.value; }));
+    }
+    $$('[data-go]', p).forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+    $('#ePrev').onclick = () => { if (cur > 0) go(cur - 1); };
+    $('#eNext').onclick = () => {
+      if (cur < qs.length - 1) go(cur + 1);
+      else { confirmSubmit = true; $('#eSubmit').textContent = 'Sicher? Nochmals klicken'; $('#eSubmit').focus(); }
+    };
+    $('#eSubmit').onclick = () => {
+      if (!confirmSubmit) { confirmSubmit = true; $('#eSubmit').textContent = 'Sicher? Nochmals klicken'; return; }
+      finish(false);
+    };
+  };
+  const finish = timeUp => {
+    if (timer) clearInterval(timer);
+    timer = null;
+    let pts = 0;
+    const reviews = qs.map((q, k) => {
+      const a = ans[k];
+      let s = 0, html = '';
+      if (q.type === 'mc') {
+        s = a !== null && q.opts[a].ok ? 1 : 0;
+        html = `<p class="q-type">Multiple Choice</p><h3 class="q">${q.q}</h3><div class="opts">${q.opts.map((o, j) => `<div class="opt${o.ok ? ' right' : (j === a ? ' wrong' : '')}"><span class="let">${'ABCD'[j]}</span><span>${o.t}</span></div>`).join('')}</div>${a === null ? '<p class="rv-line muted">Nicht beantwortet.</p>' : ''}`;
+      } else if (q.type === 'fitb') {
+        s = a && isRight(a, q.a) ? 1 : 0;
+        html = `<p class="q-type">Lückentext</p><h3 class="q">${q.t.replace('___', '<span class="c-ok">' + q.a[0] + '</span>')}</h3><p class="rv-line">Deine Antwort: ${a && a.trim() ? `<span class="${s ? 'c-ok' : 'c-bad'}">${esc(a)}</span>` : '<span class="muted">leer</span>'}</p>`;
+      } else {
+        const right = q.pairs.filter((pr, j) => a[j] === pr[1]).length;
+        s = right / q.pairs.length;
+        html = `<p class="q-type">Zuordnung · ${right} von ${q.pairs.length} richtig</p><h3 class="q">${q.q}</h3>${q.pairs.map((pr, j) => `<p class="rv-line"><b>${pr[0]}:</b> ${a[j] === pr[1] ? `<span class="c-ok">${pr[1]}</span>` : `${a[j] ? `<span class="c-bad">${esc(a[j])}</span> ` : '<span class="muted">leer</span> '}→ <span class="c-ok">${pr[1]}</span>`}</p>`).join('')}`;
+      }
+      pts += s;
+      const cls = s === 1 ? 'ok' : (s > 0 ? 'part' : 'bad');
+      return `<div class="review ${cls}">${html}${q.e ? box('blue', 'Erklärung', `<p>${q.e}</p>`) : ''}</div>`;
+    });
+    const g = grade(pts / qs.length);
+    const ptsStr = (Math.round(pts * 10) / 10).toString().replace('.', ',');
+    p.innerHTML = `<h1 class="title">Prüfung: Auswertung</h1>
+      ${timeUp ? box('amber', 'Zeit abgelaufen', '<p>Die Prüfung wurde automatisch abgegeben.</p>') : ''}
+      <div class="card result"><div class="big-grade">${fmtGrade(g)}</div><div class="sub">geschätzte Note (Skala 1 bis 6)</div><p class="muted" style="margin-top:12px">${ptsStr} von ${qs.length} Punkten · Zeit gebraucht: ${fmtTime(TOTAL_TIME - Math.max(0, timeLeft))}</p>
+        <div class="row-btns center"><button class="btn primary" id="eAgain">${icon('refresh')}Neue Prüfung</button><a class="btn secondary" href="#full">${icon('book')}Stoff wiederholen</a></div></div>
+      <h2 class="sec-title">Korrektur</h2>${reviews.join('')}`;
+    $('#eAgain').onclick = drawIntro;
+    window.scrollTo(0, 0);
+    if (pts === qs.length) confetti();
+  };
+  drawIntro();
+}
+
+/* ================= Glossar ================= */
+function renderGlossar(p){
+  let cat = 'all', q = '';
+  p.innerHTML = `<h1 class="title">Glossar</h1><p class="lead">${GLOSSAR.length} Fachbegriffe, einfach erklärt.</p>
+    <div class="search-wrap">${icon('search')}<input class="search" id="gq" type="search" placeholder="Begriff suchen" aria-label="Glossar durchsuchen"></div>
+    <div class="chips" id="gc">${[['all','Alle']].concat(Object.keys(CATS).map(k => [k, CATS[k][0]])).map(([k, l]) => `<button class="chip${k === 'all' ? ' on' : ''}" data-c="${k}">${l}</button>`).join('')}</div>
+    <div class="gl-grid" id="gg"></div>`;
+  const draw = () => {
+    const qq = norm(q);
+    const list = GLOSSAR.filter(g => (cat === 'all' || g.c === cat) && (!qq || norm(g.t + ' ' + g.d).includes(qq)));
+    $('#gg').innerHTML = list.length
+      ? list.map(g => `<article class="gl"><h4>${g.t}</h4><p>${g.d}</p><span class="tag ${CATS[g.c][1]}">${CATS[g.c][0]}</span></article>`).join('')
+      : '<p class="muted">Kein Begriff gefunden.</p>';
+  };
+  $('#gq').addEventListener('input', e => { q = e.target.value; draw(); });
+  $('#gc').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    cat = b.dataset.c;
+    $$('#gc .chip').forEach(x => x.classList.toggle('on', x === b));
+    draw();
+  });
+  draw();
+}
+
+/* ================= Vergleich ================= */
+function renderCompare(p){
+  p.innerHTML = `<h1 class="title">Theorievergleich</h1><p class="lead">Die drei Theorien unterscheiden sich vor allem im Menschenbild.</p>
+    ${tbl(['','Big Five','Rogers','Freud'],[
+      ['Ansatz','faktorenanalytisch (statistisch)','personenzentriert','psychoanalytisch'],
+      ['Vertreter','Eysenck (Vorläufer), Big-Five-Modell','Carl Rogers','Sigmund Freud'],
+      ['Menschenbild','beschreibend, ohne Wertung','von Grund auf gut, strebt nach Selbstverwirklichung','festgelegt durch unbewusste Triebe und die Lebensgeschichte'],
+      ['Zentrale Begriffe','Faktor, Dimension, OCEAN','Aktualisierung, Selbstkonzept, Kongruenz','Es, Ich, Über-Ich, Unbewusstes'],
+      ['Wie entstehen Probleme?','keine Aussage, das Modell beschreibt Ausprägungen','Inkongruenz und starres Selbstkonzept','Ich-Schwäche, innerer Konflikt, Abwehr'],
+      ['Abwehr','keine Aussage','Verleugnung, Verzerrung','Verdrängung, Projektion, Reaktionsbildung u. a.'],
+      ['Erziehung','keine Aussage','Wertschätzung, Echtheit, Verstehen','Fehlformen vermeiden (zu viel oder zu wenig Triebbefriedigung)'],
+      ['Bedeutung heute','Beruf, Werbung, Forschung; Gefahr des Missbrauchs (Cambridge Analytica)','wertschätzende Erziehung','Unbewusstes und Kindheit bestätigt, Triebelehre kaum mehr gültig']
+    ])}
+    ${box('purple','Typische Prüfungsfrage (Niveau III)','<p>«Vergleichen Sie das Menschenbild von Rogers und Freud und begründen Sie, welches Sie überzeugender finden.» Nenne beide Positionen, zeige einen Unterschied an einem Beispiel und begründe deine Meinung.</p>')}
+    ${box('amber','Nicht verwechseln','<p>Rogers: <b>Verleugnung</b> und <b>Verzerrung</b>. Freud: <b>Verdrängung</b> und weitere Abwehrmechanismen. Rogers spricht von <b>Inkongruenz</b>, Freud von <b>Ich-Schwäche</b>.</p>')}`;
+}
+
+/* ================= Theme, Sidebar, Misc ================= */
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : mq.matches; };
+function setThemeIcon(){ $('#themeBtn').innerHTML = icon(isDark() ? 'sun' : 'moon'); }
+function toggleTheme(){
+  const t = isDark() ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('pp_theme', t); } catch(e){}
+  setThemeIcon();
+}
+if (mq.addEventListener) mq.addEventListener('change', setThemeIcon);
+
+const app = $('#app');
+function setSbIcon(){ $('#sbToggle').innerHTML = icon(app.classList.contains('collapsed') ? 'chevR' : 'chevL'); }
+function closeNav(){ app.classList.remove('nav-open'); }
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function confetti(){
+  if (reduceMotion.matches) return;
+  const cols = ['#0a0a0a','#22c55e','#3b82f6','#8b5cf6','#eab308','#a1a1aa'];
+  for (let k = 0; k < 90; k++) {
+    const d = document.createElement('i');
+    d.className = 'confetti';
+    d.style.left = (Math.random() * 100) + 'vw';
+    d.style.background = cols[k % cols.length];
+    d.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+    d.style.animationDelay = (Math.random() * 0.4) + 's';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 4200);
+  }
+}
+
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (e.key === 'Escape') closeNav();
+  if (['input','textarea','select'].includes(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'd' || e.key === 'D') { toggleTheme(); return; }
+  if (route === 'crash' && crashNav) {
+    if (e.key === 'ArrowLeft') crashNav(-1);
+    if (e.key === 'ArrowRight') crashNav(1);
+  }
+});
+
+window.addEventListener('scroll', () => { $('#totop').classList.toggle('show', window.scrollY > 400); }, {passive:true});
+
+/* ================= Init ================= */
+buildNav();
+$('#logo').innerHTML = icon('brain');
+$('#menuBtn').innerHTML = icon('menu');
+$('#hubBtn').innerHTML = icon('back') + '<span>Zurück zum LernHub</span>';
+$('#totop').innerHTML = icon('up');
+if (store.get('pp_sb', false)) app.classList.add('collapsed');
+setSbIcon();
+setThemeIcon();
+$('#sbToggle').onclick = () => { app.classList.toggle('collapsed'); store.set('pp_sb', app.classList.contains('collapsed')); setSbIcon(); };
+$('#menuBtn').onclick = () => app.classList.add('nav-open');
+$('#backdrop').onclick = closeNav;
+$('#totop').onclick = () => window.scrollTo({top:0, behavior: reduceMotion.matches ? 'auto' : 'smooth'});
+window.addEventListener('hashchange', go);
+go();
+</script>
+</body>
+</html>
